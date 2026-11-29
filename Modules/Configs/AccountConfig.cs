@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace POECraftMaster;
+namespace POECraftMaster.Modules.Configs;
 
 internal sealed record AccountConfig(string AccountName = "", string Cookie = "")
 {

@@ -2,7 +2,7 @@ using System.Text.Json;
 using POECraftMaster.Crafting;
 using POECraftMaster.Singleton;
 
-namespace POECraftMaster;
+namespace POECraftMaster.Modules.Configs;
 
 internal sealed class ConfigurationManager : Singleton<ConfigurationManager>
 {
@@ -21,6 +21,7 @@ internal sealed class ConfigurationManager : Singleton<ConfigurationManager>
 
     public static string CoordinatesPath { get; } = Path.Combine(DirectoryPath, "coordinates.json");
     public static string ProfilesPath { get; } = Path.Combine(DirectoryPath, "craft-profiles.json");
+    public static string LuaDirectoryPath { get; } = Path.Combine(DirectoryPath, "lua");
 
     public string AccountPath { get; } = Path.Combine(DirectoryPath, "account.json");
     private string HotkeyPath { get; } = Path.Combine(DirectoryPath, "hotkey.json");
@@ -35,6 +36,7 @@ internal sealed class ConfigurationManager : Singleton<ConfigurationManager>
 
     public ConfigurationManager()
     {
+        Directory.CreateDirectory(LuaDirectoryPath);
         Profiles = new CraftProfileStore(ProfilesPath);
         Coordinates = Load(() => CoordinateConfigFile.Load(CoordinatesPath), out var coordinatesError);
         CoordinatesError = coordinatesError;

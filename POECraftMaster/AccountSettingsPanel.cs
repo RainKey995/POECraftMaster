@@ -1,3 +1,4 @@
+using POECraftMaster.Modules.Configs;
 using System.Text.Json;
 using System.Net.Http;
 using ImGuiNET;

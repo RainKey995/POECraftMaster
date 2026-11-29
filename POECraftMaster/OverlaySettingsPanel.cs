@@ -1,3 +1,4 @@
+using POECraftMaster.Modules.Configs;
 using ImGuiNET;
 using POECraftMaster.Crafting;
 
@@ -14,6 +15,10 @@ internal sealed class OverlaySettingsPanel(
 
     public bool FileDialogOpen => _account.FileDialogOpen || _coordinates.FileDialogOpen || _affixes.FileDialogOpen;
     public bool IsRecording => _hotkey.IsRecording;
+    public void RenderHotKeyConfig() => _hotkey.Render();
+    public void RenderAccountConfig() => _account.Render();
+    public void RenderCoordinatesConfig() => _coordinates.Render();
+    public void RenderAffixesConfig() => _affixes.Render();
 
     public void CancelRecording() => _hotkey.CancelRecording();
 
@@ -21,6 +26,11 @@ internal sealed class OverlaySettingsPanel(
     {
         _hotkey.Render();
         ImGui.Separator();
+        RenderConfigs();
+    }
+
+    public void RenderConfigs()
+    {
         _account.Render();
         ImGui.Separator();
         _coordinates.Render();

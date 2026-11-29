@@ -40,6 +40,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Path release-publish/Configs | Out-Null
           Copy-Item -LiteralPath Configs/coordinates.json -Destination release-publish/Configs/coordinates.json
+          Copy-Item -LiteralPath Configs/lua -Destination release-publish/Configs/lua -Recurse
           $archive = "POECraftMaster-$env:GITHUB_REF_NAME-win-x64.zip"
           [IO.Compression.ZipFile]::CreateFromDirectory(
               (Join-Path $PWD 'release-publish'),

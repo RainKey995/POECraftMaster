@@ -1,4 +1,6 @@
-﻿using System.Diagnostics;
+using POECraftMaster.Modules.Configs;
+using POECraftMaster.Lua;
+using System.Diagnostics;
 using System.Drawing;
 using System.Numerics;
 using ImGuiNET;
@@ -158,7 +160,7 @@ public class PoeOverlay : Overlay
             | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse
             | (_overlayVisible ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoInputs));
 
-        _craftPanel.Render(_craftRunner, StartCrafting, _settingsPanel);
+        _craftPanel.Render(_craftRunner, options => StartCrafting(options), StartCrafting, _settingsPanel);
 
         ImGui.End();
         ImGui.PopStyleVar(3);
@@ -198,7 +200,7 @@ public class PoeOverlay : Overlay
         }
     }
 
-    private void StartCrafting(CraftOptions options)
+    private void StartCrafting(CraftOptions options, string? luaSource = null, LuaBindings? bindings = null)
     {
         var coordinates = ConfigurationManager.Instance.Coordinates
             ?? throw new InvalidOperationException("坐标配置未加载，请在设置中选择有效的配置文件。");
@@ -218,7 +220,7 @@ public class PoeOverlay : Overlay
         _nativeSuppressed = true;
         if (!ScreenHelper.SetForegroundWindow(handle))
             throw new InvalidOperationException("无法激活游戏窗口，请切回游戏后重试。");
-        _craftRunner.Start(options, handle, bounds);
+        _craftRunner.Start(options, handle, bounds, luaSource, bindings);
     }
 
     public override void Close()

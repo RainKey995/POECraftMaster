@@ -1,7 +1,8 @@
+using POECraftMaster.Crafting;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace POECraftMaster.Crafting;
+namespace POECraftMaster.Modules.Configs;
 
 public sealed class CraftProfileStore
 {
@@ -105,7 +106,7 @@ public sealed class CraftProfileStore
             throw new ArgumentException("请输入有效的方案名称、制作模式和词缀。");
         if (profile.RequiredMatches is < 1 or > 2 || profile.IntervalMs is < 50 or > 2000
             || profile.MaxAttempts is < 1 or > 100000 || profile.SelectedSlots == null
-            || profile.SelectedSlots.Any(slot => slot is < 0 or >= 60))
+            || profile.SelectedSlots.Any(slot => !POECraftMaster.Modules.Bag.BagManager.Instance.IsValidSlot(slot)))
             throw new ArgumentException($"词缀方案“{name}”的制作参数或背包格子无效。");
     }
 

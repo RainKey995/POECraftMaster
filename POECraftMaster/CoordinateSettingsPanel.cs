@@ -1,3 +1,4 @@
+using POECraftMaster.Modules.Configs;
 using ImGuiNET;
 
 namespace POECraftMaster;

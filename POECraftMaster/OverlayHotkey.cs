@@ -1,11 +1,9 @@
+using POECraftMaster.Modules.Configs;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
 namespace POECraftMaster;
-
-internal sealed record HotkeySettings(Keys Key = Keys.F10, bool Control = true,
-    bool Alt = true, bool Shift = false);
 
 /// <summary>Owns a message-only window and its global shortcut on the tray UI thread.</summary>
 internal sealed class OverlayHotkey : NativeWindow, IDisposable

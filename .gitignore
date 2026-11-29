@@ -33,3 +33,4 @@ tests/
 # Local application configuration
 /Configs/*
 !/Configs/coordinates.json
+!/Configs/lua/

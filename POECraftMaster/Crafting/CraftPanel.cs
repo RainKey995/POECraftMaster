@@ -1,3 +1,7 @@
+using POECraftMaster.Modules.Affixes;
+using POECraftMaster.Modules.Bag;
+using POECraftMaster.Modules.Configs;
+using POECraftMaster.Lua;
 using System.Numerics;
 using System.Reflection;
 using ImGuiNET;
@@ -11,27 +15,24 @@ internal sealed class CraftPanel(CraftProfileStore store)
         .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion}";
     private readonly CraftProfileStore _store = store;
     private readonly CalculatorPanel _calculator = new();
-    private readonly bool[] _slots = new bool[60];
-    private string _affixes = "";
-    private string _name = "";
-    private string _filter = "";
-    private string _selectedProfile = "";
+    private readonly LuaStrategyPanel _lua = new();
     private string _message = "";
     private CraftMode _mode;
     private int _matches = 1, _interval = 100, _attempts = 1000;
     private bool _augmentation;
-    private IntPtr _grid, _selectedGrid, _alterationIcon, _augmentationIcon;
+    private IntPtr _alterationIcon, _augmentationIcon;
 
     public void Initialize(Func<string, IntPtr> loadImage)
     {
-        _grid = loadImage("Sprites/Grid.png");
-        _selectedGrid = loadImage("Sprites/GridSelected.png");
+        BagManager.Instance.InitializeImages(loadImage);
+
         _alterationIcon = loadImage("Currency/currencyrerollmagic.png");
         _augmentationIcon = loadImage("Currency/currencyaddmodtomagic.png");
         _message = _store.Status;
     }
 
-    public void Render(CraftRunner runner, Action<CraftOptions> start, OverlaySettingsPanel? settings)
+    public void Render(CraftRunner runner, Action<CraftOptions> start,
+        Action<CraftOptions, string, LuaBindings> startLua, OverlaySettingsPanel? settings)
     {
         ImGui.TextUnformatted(Title);
         ImGui.SameLine();
@@ -39,6 +40,7 @@ internal sealed class CraftPanel(CraftProfileStore store)
         ImGui.Separator();
         if (ImGui.BeginTabBar("craft modes"))
         {
+            bool hotkeyPanelVisible = false;
             if (ImGui.BeginTabItem("改造 + 增幅"))
             {
                 _mode = CraftMode.Alteration;
@@ -56,12 +58,19 @@ internal sealed class CraftPanel(CraftProfileStore store)
                 _calculator.Render();
                 ImGui.EndTabItem();
             }
+            if (ImGui.BeginTabItem("Lua 方案"))
+            {
+                _lua.Render(runner, startLua, settings);
+                hotkeyPanelVisible = _lua.HasHotKeyConfig;
+                ImGui.EndTabItem();
+            }
             if (settings != null && ImGui.BeginTabItem("设置"))
             {
                 settings.Render();
+                hotkeyPanelVisible = true;
                 ImGui.EndTabItem();
             }
-            else
+            if (!hotkeyPanelVisible)
                 settings?.CancelRecording();
             ImGui.EndTabBar();
         }
@@ -84,9 +93,7 @@ internal sealed class CraftPanel(CraftProfileStore store)
             ImGui.SameLine();
             ImGui.Image(_augmentationIcon, new Vector2(32), Vector2.Zero, Vector2.One,
                 new Vector4(1, 1, 1, ImGui.GetStyle().Alpha), Vector4.Zero);
-            ImGui.Text("目标词缀（每行一条，按包含文本匹配）");
-            ImGui.InputTextMultiline("##affixes", ref _affixes, 16384,
-                new Vector2(-1, 140));
+            AffixManager.Instance.RenderTarget();
             ImGui.SliderInt("匹配条数", ref _matches, 1, 2);
             ImGui.Checkbox("每次改造后使用增幅石", ref _augmentation);
         }
@@ -96,42 +103,7 @@ internal sealed class CraftPanel(CraftProfileStore store)
         }
         ImGui.SliderInt("操作间隔（毫秒）", ref _interval, 50, 2000);
         ImGui.InputInt("每格次数上限", ref _attempts);
-        ImGui.Text("背包选择：12 列 × 5 行");
-        float cell = Math.Clamp((ImGui.GetContentRegionAvail().X - 11 * 3) / 12, 18, 44);
-        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(3));
-        for (int row = 0; row < 5; row++)
-        {
-            for (int column = 0; column < 12; column++)
-            {
-                if (column != 0) ImGui.SameLine();
-                int slot = column * 5 + row;
-                var position = ImGui.GetCursorScreenPos();
-                if (ImGui.InvisibleButton($"slot{slot}", new Vector2(cell))) _slots[slot] = !_slots[slot];
-                ImGui.GetWindowDrawList().AddImage(_slots[slot] ? _selectedGrid : _grid,
-                    position, position + new Vector2(cell), Vector2.Zero, Vector2.One,
-                    ImGui.GetColorU32(new Vector4(1, 1, 1, 1)));
-                bool rejected = rejectedSlots.Contains(slot);
-                if (rejected)
-                {
-                    ImGui.GetWindowDrawList().AddRectFilled(position, position + new Vector2(cell),
-                        ImGui.GetColorU32(new Vector4(1f, 0.05f, 0.05f, 0.4f)));
-                    ImGui.GetWindowDrawList().AddRect(position + Vector2.One,
-                        position + new Vector2(cell - 1), ImGui.GetColorU32(new Vector4(1f, 0.15f, 0.15f, 1f)),
-                        0f, ImDrawFlags.None, 2f);
-                }
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip($"第 {column + 1} 列，第 {row + 1} 行（编号 {slot + 1}）"
-                    + (rejected ? "\n稀有度不是魔法，已跳过制作。" : ""));
-            }
-        }
-        ImGui.PopStyleVar();
-        if (ImGui.Button("全选")) Array.Fill(_slots, true);
-        ImGui.SameLine();
-        if (ImGui.Button("清空")) Array.Fill(_slots, false);
-        ImGui.SameLine();
-        ImGui.Text($"已选 {_slots.Count(selected => selected)} 格");
-        if (rejectedSlots.Length > 0)
-            ImGui.TextColored(new Vector4(1f, 0.3f, 0.3f, 1f),
-                $"红色格子：非魔法物品，已跳过 {rejectedSlots.Length} 格。重新开始任务后重新检测。");
+        BagManager.Instance.RenderSelection("craft bag", rejectedSlots);
         ImGui.Separator();
         ImGui.TextWrapped("开始前请打开游戏背包和通货仓库。每次开始后，按住鼠标左键拖动框选完整仓库区域，松开后制作；Esc / F12 / 右键取消选择。制作中请勿移动仓库。F12、托盘“停止制作”或显示快捷键可停止；切出游戏也会停止。");
         if (ImGui.Button("开始制作"))
@@ -145,7 +117,7 @@ internal sealed class CraftPanel(CraftProfileStore store)
         ImGui.BeginChild("craft profiles", new Vector2(0, columns ? 0 : 500));
         if (_mode == CraftMode.Alteration)
         {
-            DrawAffixProfiles();
+            AffixManager.Instance.RenderProfiles();
             ImGui.Separator();
         }
         ImGui.TextWrapped(progress.Message);
@@ -157,69 +129,16 @@ internal sealed class CraftPanel(CraftProfileStore store)
         ImGui.EndTable();
     }
 
-    private void DrawAffixProfiles()
-    {
-        if (!_store.Profiles.ContainsKey(_selectedProfile))
-            _selectedProfile = "";
-        ImGui.Text("词缀方案");
-        ImGui.InputText("筛选", ref _filter, 128);
-        if (ImGui.BeginCombo("方案", _selectedProfile))
-        {
-            foreach (string name in _store.Profiles.Keys.Order())
-                if (AffixMatcher.Sparse(name, _filter) && ImGui.Selectable(name, name == _selectedProfile))
-                    _selectedProfile = name;
-            ImGui.EndCombo();
-        }
-        if (ImGui.Button("应用方案")) RunUiAction(() => ApplySelected());
-        ImGui.SameLine();
-        if (ImGui.Button("删除方案")) ImGui.OpenPopup("删除方案确认");
-        bool confirmOpen = true;
-        if (ImGui.BeginPopupModal("删除方案确认", ref confirmOpen, ImGuiWindowFlags.AlwaysAutoResize))
-        {
-            ImGui.Text($"删除方案：{_selectedProfile}？");
-            if (ImGui.Button("确认删除"))
-            {
-                RunUiAction(() => { _store.Delete(_selectedProfile); _selectedProfile = ""; });
-                ImGui.CloseCurrentPopup();
-            }
-            ImGui.SameLine();
-            if (ImGui.Button("取消")) ImGui.CloseCurrentPopup();
-            ImGui.EndPopup();
-        }
-        ImGui.InputText("方案名称", ref _name, 256);
-        if (ImGui.Button("保存当前方案")) RunUiAction(() =>
-        {
-            _store.Save(_name, WithEditor(new CraftOptions()));
-            _selectedProfile = _name.Trim();
-            _message = "方案已保存（同名方案更新）。";
-        });
-    }
-
     private CraftOptions WithEditor(CraftOptions options) => options with
     {
         Mode = _mode,
-        Affixes = _affixes,
+        Affixes = AffixManager.Instance.TargetAffixes,
         RequiredMatches = _matches,
         IntervalMs = _interval,
         MaxAttempts = _attempts,
         UseAugmentation = _augmentation,
-        SelectedSlots = Enumerable.Range(0, 60).Where(slot => _slots[slot]).ToArray()
+        SelectedSlots = BagManager.Instance.SelectedSlots
     };
-
-    private void ApplySelected()
-    {
-        if (!_store.Profiles.TryGetValue(_selectedProfile, out var options))
-            throw new ArgumentException("请先选择方案。");
-        _affixes = options.Affixes ?? "";
-        _matches = options.RequiredMatches;
-        _interval = options.IntervalMs;
-        _attempts = options.MaxAttempts;
-        _augmentation = options.UseAugmentation;
-        _name = _selectedProfile;
-        Array.Fill(_slots, false);
-        foreach (int slot in options.SelectedSlots ?? []) if (slot is >= 0 and < 60) _slots[slot] = true;
-        _message = "方案已应用。";
-    }
 
     private void RunUiAction(Action action)
     {

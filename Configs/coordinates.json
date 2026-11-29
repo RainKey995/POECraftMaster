@@ -1,208 +1,739 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "units": "percent",
   "inventoryOrigin": {
-    "x": 67.60,
+    "cnName": "背包原点",
+    "x": 67.6,
     "y": 56.85
   },
   "inventoryStep": {
+    "cnName": "背包步长",
     "x": 2.73,
     "y": 4.86
   },
   "scrollFragment": {
-    "x": 6.70,
-    "y": 11.99
+    "cnName": "知识卷轴碎片",
+    "x": 11.1,
+    "y": 12
   },
-  "scrollofWisdom": {
-    "x": 15.75,
-    "y": 11.99
-  },
-  "portalScroll": {
-    "x": 24.68,
-    "y": 11.99
-  },
-  "orbofTransmutation": {
-    "x": 6.70,
-    "y": 22.68
-  },
-  "transmutationShard": {
-    "x": 6.70,
-    "y": 31.73
-  },
-  "orbofAlteration": {
-    "x": 15.75,
-    "y": 22.68
-  },
-  "alterationShard": {
-    "x": 15.75,
-    "y": 31.73
-  },
-  "orbofAnnulment": {
-    "x": 24.68,
-    "y": 22.68
-  },
-  "annulmentShard": {
-    "x": 24.68,
-    "y": 31.73
-  },
-  "orbofChance": {
-    "x": 33.61,
-    "y": 22.68
-  },
-  "orbofAugmentation": {
-    "x": 33.61,
-    "y": 31.73
-  },
-  "fracturingOrb": {
-    "x": 6.70,
-    "y": 42.42
-  },
-  "fracturingShard": {
-    "x": 6.70,
-    "y": 51.35
-  },
-  "jewellersOrb": {
-    "x": 15.75,
-    "y": 42.42
-  },
-  "ancientOrb": {
-    "x": 15.75,
-    "y": 51.35
-  },
-  "orbofFusing": {
-    "x": 24.68,
-    "y": 42.42
-  },
-  "orbofBinding": {
-    "x": 24.68,
-    "y": 51.35
-  },
-  "chromaticOrb": {
-    "x": 33.61,
-    "y": 42.42
-  },
-  "hinekorasLock": {
-    "x": 33.61,
-    "y": 51.35
-  },
-  "enkindlingOrb": {
-    "x": 45.36,
-    "y": 11.99
-  },
-  "instillingOrb": {
-    "x": 54.41,
-    "y": 11.99
-  },
-  "exaltedOrb": {
-    "x": 45.36,
-    "y": 22.68
-  },
-  "exaltedShard": {
-    "x": 45.36,
-    "y": 31.73
-  },
-  "mirrorofKalandra": {
-    "x": 54.41,
-    "y": 22.68
-  },
-  "mirrorShard": {
-    "x": 54.41,
-    "y": 31.73
-  },
-  "blacksmithsWhetstone": {
-    "x": 66.27,
-    "y": 11.99
-  },
-  "armourersScrap": {
-    "x": 75.32,
-    "y": 11.99
-  },
-  "glassblowersBauble": {
-    "x": 84.25,
-    "y": 11.99
-  },
-  "gemcuttersPrism": {
-    "x": 93.30,
-    "y": 11.99
+  "orbOfAugmentation": {
+    "cnName": "增幅石",
+    "x": 28.69,
+    "y": 22.59
   },
   "regalOrb": {
-    "x": 66.27,
-    "y": 22.68
+    "cnName": "富豪石",
+    "x": 28.69,
+    "y": 32
   },
-  "regalShard": {
-    "x": 66.27,
-    "y": 31.73
+  "fracturingOrb": {
+    "cnName": "破溃宝珠",
+    "x": 11.1,
+    "y": 42.47
   },
-  "orbofAlchemy": {
-    "x": 75.32,
-    "y": 22.68
+  "instillingOrb": {
+    "cnName": "灌顶石",
+    "x": 19.83,
+    "y": 42.47
   },
-  "alchemyShard": {
-    "x": 75.32,
-    "y": 31.73
+  "enkindlingOrb": {
+    "cnName": "启明石",
+    "x": 28.69,
+    "y": 42.47
   },
-  "chaosOrb": {
-    "x": 84.25,
-    "y": 22.68
+  "fracturingShard": {
+    "cnName": "破溃碎片",
+    "x": 11.1,
+    "y": 51.18
   },
-  "chaosShard": {
-    "x": 84.25,
-    "y": 31.73
+  "ancientOrb": {
+    "cnName": "远古石",
+    "x": 19.83,
+    "y": 51.18
   },
-  "blessedOrb": {
-    "x": 93.30,
-    "y": 22.68
+  "orbOfChance": {
+    "cnName": "机会石",
+    "x": 28.69,
+    "y": 51.18
+  },
+  "hinekorasLock": {
+    "cnName": "辛格拉的发辫",
+    "x": 45.45,
+    "y": 13.76
+  },
+  "mirrorOfKalandra": {
+    "cnName": "卡兰德的魔镜",
+    "x": 54.31,
+    "y": 13.76
   },
   "divineOrb": {
-    "x": 93.30,
-    "y": 31.73
+    "cnName": "神圣石",
+    "x": 45.45,
+    "y": 22.59
   },
-  "orbofScouring": {
-    "x": 66.27,
-    "y": 42.42
+  "mirrorShard": {
+    "cnName": "卡兰德的魔镜碎片",
+    "x": 54.31,
+    "y": 22.59
   },
-  "sacredOrb": {
-    "x": 75.32,
-    "y": 42.42
-  },
-  "divinationCards": {
-    "x": 84.25,
-    "y": 42.42
-  },
-  "vaalOrb": {
-    "x": 93.30,
-    "y": 42.42
-  },
-  "orbofRegret": {
-    "x": 66.27,
-    "y": 51.35
-  },
-  "orbofUnmaking": {
-    "x": 75.32,
-    "y": 51.35
+  "exaltedOrb": {
+    "cnName": "崇高石",
+    "x": 54.31,
+    "y": 32
   },
   "veiledExaltedOrb": {
-    "x": 84.25,
-    "y": 51.35
+    "cnName": "加密崇高石",
+    "x": 45.01,
+    "y": 31.73
   },
   "veiledChaosOrb": {
-    "x": 93.30,
-    "y": 51.35
+    "cnName": "加密混沌石",
+    "x": 54.41,
+    "y": 31.73
   },
-  "equipSlot": {
-    "x": 50.18,
-    "y": 51.70
+  "scrollOfWisdom": {
+    "cnName": "知识卷轴",
+    "x": 19.83,
+    "y": 12
   },
-  "defaultUIButton": {
-    "x": 23.03,
-    "y": 3.41
+  "portalScroll": {
+    "cnName": "传送卷轴",
+    "x": 28.69,
+    "y": 12
   },
-  "otherWorldUIButton": {
-    "x": 49.82,
-    "y": 3.41
+  "orbOfTransmutation": {
+    "cnName": "蜕变石",
+    "x": 11.1,
+    "y": 22.59
   },
-  "seasonUIButton": {
+  "orbOfAlteration": {
+    "cnName": "改造石",
+    "x": 19.83,
+    "y": 22.59
+  },
+  "transmutationShard": {
+    "cnName": "蜕变石碎片",
+    "x": 11.1,
+    "y": 32
+  },
+  "alterationShard": {
+    "cnName": "改造石碎片",
+    "x": 19.83,
+    "y": 32
+  },
+  "orbOfAnnulment": {
+    "cnName": "剥离石",
+    "x": 45.45,
+    "y": 32
+  },
+  "blacksmithsWhetstone": {
+    "cnName": "磨刀石",
+    "x": 66,
+    "y": 12
+  },
+  "armourersScrap": {
+    "cnName": "护甲片",
+    "x": 66,
+    "y": 22.59
+  },
+  "glassblowersBauble": {
+    "cnName": "玻璃弹珠",
+    "x": 66,
+    "y": 32
+  },
+  "gemcuttersPrism": {
+    "cnName": "宝石匠的棱镜",
+    "x": 66,
+    "y": 42.47
+  },
+  "orbOfBinding": {
+    "cnName": "点金石",
+    "x": 66,
+    "y": 51.18
+  },
+  "chaosOrb": {
+    "cnName": "混沌石",
+    "x": 74.73,
+    "y": 12
+  },
+  "blessedOrb": {
+    "cnName": "祝福石",
+    "x": 74.73,
+    "y": 22.59
+  },
+  "sacredOrb": {
+    "cnName": "崇神石",
+    "x": 74.73,
+    "y": 32
+  },
+  "alchemyShard": {
+    "cnName": "点金石碎片",
+    "x": 74.73,
+    "y": 42.47
+  },
+  "jewellersOrb": {
+    "cnName": "工匠石",
+    "x": 74.73,
+    "y": 51.18
+  },
+  "orbOfFusing": {
+    "cnName": "链结石",
+    "x": 83.59,
+    "y": 12
+  },
+  "chromaticOrb": {
+    "cnName": "幻色石",
+    "x": 83.59,
+    "y": 22.59
+  },
+  "orbOfScouring": {
+    "cnName": "重铸石",
+    "x": 83.59,
+    "y": 32
+  },
+  "orbOfRegret": {
+    "cnName": "后悔石",
+    "x": 83.59,
+    "y": 42.47
+  },
+  "orbOfUnmaking": {
+    "cnName": "粉碎石",
+    "x": 83.59,
+    "y": 51.18
+  },
+  "stackedDeck": {
+    "cnName": "未知命运卡",
+    "x": 92.33,
+    "y": 12
+  },
+  "vaalOrb": {
+    "cnName": "瓦尔宝珠",
+    "x": 92.33,
+    "y": 22.59
+  },
+  "reflectingMist": {
+    "cnName": "倒映薄雾",
+    "x": 92.33,
+    "y": 32
+  },
+  "itemSlot": {
+    "cnName": "装备槽位",
+    "x": 49.58,
+    "y": 50.41
+  },
+  "customSolt0": {
+    "cnName": "自定义槽位1",
+    "x": 23.26,
+    "y": 75.88
+  },
+  "customSolt1": {
+    "cnName": "自定义槽位2",
+    "x": 32,
+    "y": 75.88
+  },
+  "customSolt2": {
+    "cnName": "自定义槽位3",
+    "x": 40.73,
+    "y": 75.88
+  },
+  "customSolt3": {
+    "cnName": "自定义槽位4",
+    "x": 49.47,
+    "y": 75.88
+  },
+  "customSolt4": {
+    "cnName": "自定义槽位5",
+    "x": 58.21,
+    "y": 75.88
+  },
+  "customSolt5": {
+    "cnName": "自定义槽位6",
+    "x": 66.94,
+    "y": 75.88
+  },
+  "customSolt6": {
+    "cnName": "自定义槽位7",
+    "x": 75.8,
+    "y": 75.88
+  },
+  "customSolt7": {
+    "cnName": "自定义槽位8",
+    "x": 23.26,
+    "y": 85.29
+  },
+  "customSolt8": {
+    "cnName": "自定义槽位9",
+    "x": 32,
+    "y": 85.29
+  },
+  "customSolt9": {
+    "cnName": "自定义槽位10",
+    "x": 40.73,
+    "y": 85.29
+  },
+  "customSolt10": {
+    "cnName": "自定义槽位11",
+    "x": 49.47,
+    "y": 85.29
+  },
+  "customSolt11": {
+    "cnName": "自定义槽位12",
+    "x": 58.21,
+    "y": 85.29
+  },
+  "customSolt12": {
+    "cnName": "自定义槽位13",
+    "x": 66.94,
+    "y": 85.29
+  },
+  "customSolt13": {
+    "cnName": "自定义槽位14",
+    "x": 75.8,
+    "y": 85.29
+  },
+  "defaultButton": {
+    "cnName": "通用按钮",
+    "x": 22.79,
+    "y": 3.29
+  },
+  "memoryOfLoneliness": {
+    "cnName": "孤寂之回忆",
+    "x": 9.40,
+    "y": 12.34
+  },
+  "memoryOfTrauma": {
+    "cnName": "创伤之回忆",
+    "x": 19.39,
+    "y": 12.34
+  },
+  "memoryOfReverence": {
+    "cnName": "敬仰之回忆",
+    "x": 29.14,
+    "y": 12.34
+  },
+  "orbOfRemembrance": {
+    "cnName": "铭记石",
+    "x": 9.40,
+    "y": 21.27
+  },
+  "orbOfIntention": {
+    "cnName": "意念石",
+    "x": 19.39,
+    "y": 21.27
+  },
+  "orbOfUnravelling": {
+    "cnName": "解析石",
+    "x": 29.14,
+    "y": 21.27
+  },
+  "mavensChiselOfProcurement": {
+    "cnName": "征用之贤主钉",
+    "x": 45.24,
+    "y": 12.34
+  },
+  "mavensChiselOfProliferation": {
+    "cnName": "激增之贤主钉",
+    "x": 54.41,
+    "y": 12.34
+  },
+  "mavensChiselOfThreads": {
+    "cnName": "丝线之贤主钉",
+    "x": 45.24,
+    "y": 21.27
+  },
+  "mavensChiselOfDivination": {
+    "cnName": "神恩之贤主钉",
+    "x": 54.41,
+    "y": 21.27
+  },
+  "divineVessel": {
+    "cnName": "禁灵之瓶",
+    "x": 45.24,
+    "y": 30.20
+  },
+  "mavensChiselOfAvarice": {
+    "cnName": "贪婪之贤主钉",
+    "x": 54.41,
+    "y": 30.20
+  },
+  "huntersExaltedOrb": {
+    "cnName": "猎人的崇高石",
+    "x": 70.98,
+    "y": 12.34
+  },
+  "crusadersExaltedOrb": {
+    "cnName": "圣战者的崇高石",
+    "x": 80.26,
+    "y": 12.34
+  },
+  "shapersExaltedOrb": {
+    "cnName": "塑界者的崇高石",
+    "x": 88.72,
+    "y": 12.34
+  },
+  "redeemersExaltedOrb": {
+    "cnName": "救赎者的崇高石",
+    "x": 70.98,
+    "y": 21.27
+  },
+  "warlordsExaltedOrb": {
+    "cnName": "督军的崇高石",
+    "x": 80.26,
+    "y": 21.27
+  },
+  "eldersExaltedOrb": {
+    "cnName": "裂界者的崇高石",
+    "x": 88.72,
+    "y": 21.27
+  },
+  "orbOfDominance": {
+    "cnName": "统御宝珠",
+    "x": 75.32,
+    "y": 30.20
+  },
+  "awakenersOrb": {
+    "cnName": "觉醒者之石",
+    "x": 84.14,
+    "y": 30.20
+  },
+  "lightlessAstrolabe": {
+    "cnName": "暗光星盘",
+    "x": 6.70,
+    "y": 39.25
+  },
+  "graspingAstrolabe": {
+    "cnName": "贪婪星盘",
+    "x": 13.28,
+    "y": 39.25
+  },
+  "namelessAstrolabe": {
+    "cnName": "无名星盘",
+    "x": 24.56,
+    "y": 39.25
+  },
+  "fungalAstrolabe": {
+    "cnName": "真菌星盘",
+    "x": 33.61,
+    "y": 39.25
+  },
+  "chaoticAstrolabe": {
+    "cnName": "混沌星盘",
+    "x": 6.70,
+    "y": 48.18
+  },
+  "timelessAstrolabe": {
+    "cnName": "永恒星盘",
+    "x": 13.28,
+    "y": 48.18
+  },
+  "runicAstrolabe": {
+    "cnName": "符文星盘",
+    "x": 24.56,
+    "y": 48.18
+  },
+  "immortalAstrolabe": {
+    "cnName": "不朽星盘",
+    "x": 33.61,
+    "y": 48.18
+  },
+  "feralAstrolabe": {
+    "cnName": "狂野星盘",
+    "x": 13.28,
+    "y": 56.00
+  },
+  "royalAstrolabe": {
+    "cnName": "皇家星盘",
+    "x": 24.56,
+    "y": 56.99
+  },
+  "eldritchChaosOrb": {
+    "cnName": "古灵混沌石",
+    "x": 66.27,
+    "y": 39.25
+  },
+  "eldritchExaltedOrb": {
+    "cnName": "古灵崇高石",
+    "x": 75.32,
+    "y": 39.25
+  },
+  "eldritchOrbOfAnnulment": {
+    "cnName": "古灵剥离石",
+    "x": 84.37,
+    "y": 39.25
+  },
+  "orbOfConflict": {
+    "cnName": "冲突石",
+    "x": 92.95,
+    "y": 39.25
+  },
+  "lesserEldritchEmber": {
+    "cnName": "次级古灵余烬",
+    "x": 66.27,
+    "y": 48.18
+  },
+  "greaterEldritchEmber": {
+    "cnName": "高级古灵余烬",
+    "x": 75.32,
+    "y": 48.18
+  },
+  "grandEldritchEmber": {
+    "cnName": "上级古灵余烬",
+    "x": 84.37,
+    "y": 48.18
+  },
+  "exceptionalEldritchEmber": {
+    "cnName": "卓越古灵余烬",
+    "x": 92.95,
+    "y": 48.18
+  },
+  "lesserEldritchIchor": {
+    "cnName": "次级古灵溶液",
+    "x": 66.27,
+    "y": 56.99
+  },
+  "greaterEldritchIchor": {
+    "cnName": "高级古灵溶液",
+    "x": 75.32,
+    "y": 56.99
+  },
+  "grandEldritchIchor": {
+    "cnName": "上级古灵溶液",
+    "x": 84.37,
+    "y": 56.99
+  },
+  "exceptionalEldritchIchor": {
+    "cnName": "卓越古灵溶液",
+    "x": 92.95,
+    "y": 56.99
+  },
+  "otherworldlyButton": {
+    "cnName": "异界按钮",
+    "x": 50.06,
+    "y": 3.76
+  },
+  "wildCrystallisedLifeforce": {
+    "cnName": "狂野紫晶命能",
+    "x": 6.70,
+    "y": 12.22
+  },
+  "vividCrystallisedLifeforce": {
+    "cnName": "活性黄晶命能",
+    "x": 15.98,
+    "y": 12.22
+  },
+  "primalCrystallisedLifeforce": {
+    "cnName": "原始蓝晶命能",
+    "x": 24.56,
+    "y": 12.22
+  },
+  "sacredCrystallisedLifeforce": {
+    "cnName": "神圣白晶命能",
+    "x": 33.61,
+    "y": 12.22
+  },
+  "foulbornOrbOfAugmentation": {
+    "cnName": "秽生增幅石",
+    "x": 6.70,
+    "y": 21.27
+  },
+  "foulbornRegalOrb": {
+    "cnName": "秽生富豪石",
+    "x": 15.98,
+    "y": 21.27
+  },
+  "foulbornExaltedOrb": {
+    "cnName": "秽生崇高石",
+    "x": 24.56,
+    "y": 21.27
+  },
+  "fleshOfXesht": {
+    "cnName": "薛斯的血肉",
+    "x": 33.61,
+    "y": 21.27
+  },
+  "crystallisedRancour": {
+    "cnName": "憎恨结晶",
+    "x": 45.01,
+    "y": 12.22
+  },
+  "volatileVaalOrb": {
+    "cnName": "无常瓦尔宝珠",
+    "x": 54.41,
+    "y": 12.22
+  },
+  "taintedDivineTeardrop": {
+    "cnName": "污染神泪",
+    "x": 45.01,
+    "y": 21.27
+  },
+  "taintedMythicOrb": {
+    "cnName": "污秽神秘石",
+    "x": 54.41,
+    "y": 21.27
+  },
+  "taintedBlacksmithsWhetstone": {
+    "cnName": "污秽磨刀石",
+    "x": 66.39,
+    "y": 12.22
+  },
+  "taintedArmourersScrap": {
+    "cnName": "污秽护甲片",
+    "x": 75.32,
+    "y": 12.22
+  },
+  "taintedExaltedOrb": {
+    "cnName": "污秽崇高石",
+    "x": 84.25,
+    "y": 12.22
+  },
+  "taintedChaosOrb": {
+    "cnName": "污秽混沌石",
+    "x": 93.54,
+    "y": 12.22
+  },
+  "taintedJewellersOrb": {
+    "cnName": "污秽工匠石",
+    "x": 70.15,
+    "y": 21.27
+  },
+  "taintedChromaticOrb": {
+    "cnName": "污秽幻色石",
+    "x": 79.20,
+    "y": 21.27
+  },
+  "taintedOrbOfFusing": {
+    "cnName": "污秽链结石",
+    "x": 88.01,
+    "y": 21.27
+  },
+  "refractingFog": {
+    "cnName": "折射之雾",
+    "x": 6.70,
+    "y": 31.73
+  },
+  "royalVisage": {
+    "cnName": "皇家面具",
+    "x": 15.98,
+    "y": 31.73
+  },
+  "temperingOrb": {
+    "cnName": "回火石",
+    "x": 24.56,
+    "y": 31.73
+  },
+  "tailoringOrb": {
+    "cnName": "裁剪石",
+    "x": 33.61,
+    "y": 31.73
+  },
+  "soulCoreOfInstability": {
+    "cnName": "失稳灵核",
+    "x": 66.39,
+    "y": 31.73
+  },
+  "soulCoreOfMight": {
+    "cnName": "力量灵核",
+    "x": 75.32,
+    "y": 31.73
+  },
+  "soulCoreOfFinesse": {
+    "cnName": "灵巧灵核",
+    "x": 84.25,
+    "y": 31.73
+  },
+  "soulCoreOfIntellect": {
+    "cnName": "智力灵核",
+    "x": 93.54,
+    "y": 31.73
+  },
+  "karuiEnshroudingCrystal": {
+    "cnName": "卡鲁雾隐水晶",
+    "x": 11.16,
+    "y": 44.18
+  },
+  "imperialEnshroudingCrystal": {
+    "cnName": "帝国雾隐水晶",
+    "x": 20.33,
+    "y": 44.18
+  },
+  "vaalEnshroudingCrystal": {
+    "cnName": "瓦尔雾隐水晶",
+    "x": 29.38,
+    "y": 44.18
+  },
+  "templarEnshroudingCrystal": {
+    "cnName": "圣堂雾隐水晶",
+    "x": 11.16,
+    "y": 53.00
+  },
+  "marakethEnshroudingCrystal": {
+    "cnName": "马拉克斯雾隐水晶",
+    "x": 20.33,
+    "y": 53.00
+  },
+  "afarudEnshroudingCrystal": {
+    "cnName": "阿法鲁德雾隐水晶",
+    "x": 29.38,
+    "y": 53.00
+  },
+  "allflameEmberOfKulemak": {
+    "cnName": "库勒马克之不灭余烬",
+    "x": 66.39,
+    "y": 44.18
+  },
+  "allflameEmberOfResplendence": {
+    "cnName": "炫灿之不灭余烬",
+    "x": 75.32,
+    "y": 44.18
+  },
+  "allflameEmberOfPropagation": {
+    "cnName": "传播之不灭余烬",
+    "x": 84.25,
+    "y": 44.18
+  },
+  "allflameEmberOfFlesh": {
+    "cnName": "血肉之不灭余烬",
+    "x": 93.54,
+    "y": 44.18
+  },
+  "allflameEmberOfTheWildwood": {
+    "cnName": "荒林之不灭余烬",
+    "x": 66.39,
+    "y": 53.00
+  },
+  "allflameEmberOfTheEthereal": {
+    "cnName": "虚无之不灭余烬",
+    "x": 75.32,
+    "y": 53.00
+  },
+  "allflameEmberOfTheGilded": {
+    "cnName": "亮丽之不灭余烬",
+    "x": 84.25,
+    "y": 53.00
+  },
+  "allflameEmberOfToads": {
+    "cnName": "蟾蜍之不灭余烬",
+    "x": 93.54,
+    "y": 53.00
+  },
+  "allflameEmberOfTheCloister": {
+    "cnName": "回廊之不灭余烬",
+    "x": 70.27,
+    "y": 62.04
+  },
+  "allflameEmberOfTheMultitude": {
+    "cnName": "万众之不灭余烬",
+    "x": 78.97,
+    "y": 62.04
+  },
+  "allflameEmberOfTheDivine": {
+    "cnName": "神圣之不灭余烬",
+    "x": 87.90,
+    "y": 62.04
+  },
+  "seasonButton": {
+    "cnName": "赛季按钮",
     "x": 76.62,
-    "y": 3.41
+    "y": 3.76
   }
 }

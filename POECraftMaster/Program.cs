@@ -1,4 +1,5 @@
-﻿using System;
+using POECraftMaster.Modules.Configs;
+using System;
 using System.Windows.Forms;
 
 namespace POECraftMaster;

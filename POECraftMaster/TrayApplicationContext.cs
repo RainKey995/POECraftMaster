@@ -1,3 +1,4 @@
+using POECraftMaster.Modules.Configs;
 using System.Drawing;
 using System.Windows.Forms;
 

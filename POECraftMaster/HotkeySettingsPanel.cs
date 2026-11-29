@@ -1,3 +1,4 @@
+using POECraftMaster.Modules.Configs;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using ImGuiNET;
