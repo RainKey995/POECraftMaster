@@ -11,8 +11,8 @@ internal sealed class LuaStrategyRuntime : Singleton<LuaStrategyRuntime>
         LuaBindings? bindings = null)
     {
         token.ThrowIfCancellationRequested();
-        global::MoonSharp.Interpreter.Script script = new Script(CoreModules.Preset_HardSandbox);
-        global::MoonSharp.Interpreter.Table api = new Table(script);
+        Script script = new Script(CoreModules.Preset_HardSandbox);
+        Table api = new Table(script);
         bindings?.Bind(api);
         if (selectedSlot.HasValue)
             api["selected_slot"] = selectedSlot.Value;
@@ -28,13 +28,13 @@ internal sealed class LuaStrategyRuntime : Singleton<LuaStrategyRuntime>
 
         try
         {
-            global::MoonSharp.Interpreter.Coroutine coroutine = script.CreateCoroutine(script.LoadString(source)).Coroutine;
+            Coroutine coroutine = script.CreateCoroutine(script.LoadString(source)).Coroutine;
             coroutine.AutoYieldCounter = 1000;
             bool entryStarted = false;
             do
             {
                 token.ThrowIfCancellationRequested();
-                global::MoonSharp.Interpreter.DynValue result = coroutine.Resume();
+                DynValue result = coroutine.Resume();
                 if (!entryStarted && coroutine.State == CoroutineState.Dead && result.Type == DataType.Function)
                 {
                     entryStarted = true;
@@ -52,12 +52,12 @@ internal sealed class LuaStrategyRuntime : Singleton<LuaStrategyRuntime>
 
     public LuaBindings LoadBindings(string source)
     {
-        global::MoonSharp.Interpreter.Script script = new Script(CoreModules.Preset_HardSandbox);
-        global::POECraftMaster.Lua.LuaBindings bindings = new LuaBindings();
-        global::MoonSharp.Interpreter.Table api = new Table(script);
+        Script script = new Script(CoreModules.Preset_HardSandbox);
+        LuaBindings bindings = new LuaBindings();
+        Table api = new Table(script);
         bindings.Bind(api);
         script.Globals["poe"] = api;
-        global::MoonSharp.Interpreter.Coroutine coroutine = script.CreateCoroutine(script.LoadString(source)).Coroutine;
+        Coroutine coroutine = script.CreateCoroutine(script.LoadString(source)).Coroutine;
         coroutine.AutoYieldCounter = 10000;
         coroutine.Resume();
         if (coroutine.State != CoroutineState.Dead)

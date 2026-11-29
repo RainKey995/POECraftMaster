@@ -19,7 +19,7 @@ public static class CoordinateConfigFile
 
     public static CoordinateConfig Load(string path)
     {
-        global::POECraftMaster.Modules.Configs.CoordinateConfig config = JsonSerializer.Deserialize<CoordinateConfig>(File.ReadAllText(path), JsonOptions)
+        CoordinateConfig config = JsonSerializer.Deserialize<CoordinateConfig>(File.ReadAllText(path), JsonOptions)
             ?? throw new JsonException("坐标配置不能为空。");
         config.Validate();
         return config;

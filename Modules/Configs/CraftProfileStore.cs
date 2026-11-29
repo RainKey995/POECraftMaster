@@ -37,9 +37,9 @@ public sealed partial class CraftProfileStore
 
     public void Save(string name, CraftOptions options)
     {
-        global::POECraftMaster.Modules.Configs.CraftProfileStore.ProfileSettings profile = ProfileSettings.FromOptions(options);
+        ProfileSettings profile = ProfileSettings.FromOptions(options);
         Validate(name, profile);
-        global::System.Collections.Generic.Dictionary<string, global::POECraftMaster.Crafting.CraftOptions> updated = new Dictionary<string, CraftOptions>(Profiles, StringComparer.Ordinal)
+        Dictionary<string, CraftOptions> updated = new Dictionary<string, CraftOptions>(Profiles, StringComparer.Ordinal)
         {
             [name.Trim()] = profile.ToOptions()
         };
@@ -48,16 +48,16 @@ public sealed partial class CraftProfileStore
 
     public void Delete(string name)
     {
-        global::System.Collections.Generic.Dictionary<string, global::POECraftMaster.Crafting.CraftOptions> updated = new Dictionary<string, CraftOptions>(Profiles, StringComparer.Ordinal);
+        Dictionary<string, CraftOptions> updated = new Dictionary<string, CraftOptions>(Profiles, StringComparer.Ordinal);
         updated.Remove(name);
         Persist(updated);
     }
 
     public void ImportJson(string path)
     {
-        global::System.Collections.Generic.Dictionary<string, global::POECraftMaster.Crafting.CraftOptions> imported = ReadProfiles(path);
-        global::System.Collections.Generic.Dictionary<string, global::POECraftMaster.Crafting.CraftOptions> updated = new Dictionary<string, CraftOptions>(Profiles, StringComparer.Ordinal);
-        foreach ((string name, global::POECraftMaster.Crafting.CraftOptions profile) in imported) updated.TryAdd(name, profile);
+        Dictionary<string, CraftOptions> imported = ReadProfiles(path);
+        Dictionary<string, CraftOptions> updated = new Dictionary<string, CraftOptions>(Profiles, StringComparer.Ordinal);
+        foreach ((string name, CraftOptions profile) in imported) updated.TryAdd(name, profile);
         Persist(updated);
         Status = "已导入 JSON 词缀方案（同名方案保留当前版本）。";
     }
@@ -86,10 +86,10 @@ public sealed partial class CraftProfileStore
 
     private static Dictionary<string, CraftOptions> ReadProfiles(string path)
     {
-        global::System.Collections.Generic.Dictionary<string, global::POECraftMaster.Modules.Configs.CraftProfileStore.ProfileSettings?> source = JsonSerializer.Deserialize<Dictionary<string, ProfileSettings?>>(File.ReadAllText(path), JsonOptions)
+        Dictionary<string, ProfileSettings?> source = JsonSerializer.Deserialize<Dictionary<string, ProfileSettings?>>(File.ReadAllText(path), JsonOptions)
             ?? throw new JsonException("词缀配置不能为空，请使用以方案名称为键的 JSON 对象。");
-        global::System.Collections.Generic.Dictionary<string, global::POECraftMaster.Crafting.CraftOptions> profiles = new Dictionary<string, CraftOptions>(StringComparer.Ordinal);
-        foreach ((string name, global::POECraftMaster.Modules.Configs.CraftProfileStore.ProfileSettings? profile) in source)
+        Dictionary<string, CraftOptions> profiles = new Dictionary<string, CraftOptions>(StringComparer.Ordinal);
+        foreach ((string name, ProfileSettings? profile) in source)
         {
             if (profile == null) throw new JsonException($"词缀方案“{name}”不能为空。");
             Validate(name, profile);
@@ -121,7 +121,7 @@ public sealed partial class CraftProfileStore
     {
         string fullPath = Path.GetFullPath(path);
         Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-        global::System.Collections.Generic.Dictionary<string, global::POECraftMaster.Modules.Configs.CraftProfileStore.ProfileSettings> document = profiles.ToDictionary(p => p.Key, p => ProfileSettings.FromOptions(p.Value), StringComparer.Ordinal);
+        Dictionary<string, ProfileSettings> document = profiles.ToDictionary(p => p.Key, p => ProfileSettings.FromOptions(p.Value), StringComparer.Ordinal);
         string temporary = fullPath + ".tmp";
         File.WriteAllText(temporary, JsonSerializer.Serialize(document, JsonOptions));
         File.Move(temporary, fullPath, true);

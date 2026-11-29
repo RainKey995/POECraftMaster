@@ -11,7 +11,7 @@ internal sealed partial class LuaBindings
         _configBindings["bind_config_coordinates"] = script =>
         {
             HasCoordinatesConfig = true;
-            global::MoonSharp.Interpreter.Table values = new Table(script);
+            Table values = new Table(script);
             values["coordinates_path"] = POECraftMaster.Modules.Configs.ConfigurationManager.Instance.ActiveCoordinatesPath;
             return DynValue.NewTable(values);
         };

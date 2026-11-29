@@ -78,7 +78,7 @@ internal sealed class CraftPanel(CraftProfileStore store)
 
     private void DrawEditor(CraftRunner runner, Action<CraftOptions> start)
     {
-        global::POECraftMaster.Crafting.CraftProgress progress = runner.Progress;
+        CraftProgress progress = runner.Progress;
         int[] rejectedSlots = !progress.Running && _mode == CraftMode.Alteration
             ? progress.RejectedSlots : [];
         bool columns = ImGui.GetContentRegionAvail().X >= 900;

@@ -14,7 +14,7 @@ internal sealed partial class LuaBindings
         _configBindings["bind_affixes"] = script =>
         {
             HasAffixes = true;
-            global::MoonSharp.Interpreter.Table affixes = new Table(script);
+            Table affixes = new Table(script);
             affixes["target_affixes"] = _targetAffixesSnapshot ?? AffixManager.Instance.TargetAffixes;
             return DynValue.NewTable(affixes);
         };

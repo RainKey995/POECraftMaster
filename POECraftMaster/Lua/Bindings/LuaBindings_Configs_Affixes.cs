@@ -11,7 +11,7 @@ internal sealed partial class LuaBindings
         _configBindings["bind_config_affixes"] = script =>
         {
             HasAffixesConfig = true;
-            global::MoonSharp.Interpreter.Table values = new Table(script);
+            Table values = new Table(script);
             values["profiles_path"] = POECraftMaster.Modules.Configs.ConfigurationManager.Instance.Profiles.FilePath;
             return DynValue.NewTable(values);
         };

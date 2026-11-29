@@ -183,7 +183,7 @@ public class PoeOverlay : Overlay
         _targetProcess = null;
         _targetWindowHandle = IntPtr.Zero;
         _targetProcessId = 0;
-        foreach (global::System.Diagnostics.Process process in Process.GetProcessesByName(TargetProcessName))
+        foreach (Process process in Process.GetProcessesByName(TargetProcessName))
         {
             if (_targetProcess == null)
             {
@@ -202,7 +202,7 @@ public class PoeOverlay : Overlay
 
     private void StartCrafting(CraftOptions options, string? luaSource = null, LuaBindings? bindings = null)
     {
-        global::POECraftMaster.Modules.Configs.CoordinateConfig coordinates = ConfigurationManager.Instance.Coordinates
+        CoordinateConfig coordinates = ConfigurationManager.Instance.Coordinates
             ?? throw new InvalidOperationException("坐标配置未加载，请在设置中选择有效的配置文件。");
         options = coordinates.ApplyTo(options);
         if (options.Validate() is { } error)
@@ -212,7 +212,7 @@ public class PoeOverlay : Overlay
             throw new InvalidOperationException("游戏尚未运行。");
         _targetProcess.Refresh();
         IntPtr handle = _targetProcess.MainWindowHandle;
-        if (!GameAutomation.TryGetBounds(handle, out global::System.Drawing.Rectangle bounds))
+        if (!GameAutomation.TryGetBounds(handle, out Rectangle bounds))
             throw new InvalidOperationException("无法读取游戏客户区。");
         BackdropHelper.SetBlur(window.Handle, false);
         _backdropVisible = false;
@@ -246,8 +246,8 @@ public class PoeOverlay : Overlay
         if (handle == IntPtr.Zero || ScreenHelper.IsIconic(handle))
             return false;
 
-        global::POECraftMaster.Helper.ScreenHelper.U32Rect rect = new ScreenHelper.U32Rect();
-        global::POECraftMaster.Helper.ScreenHelper.U32Point origin = new ScreenHelper.U32Point();
+        ScreenHelper.U32Rect rect = new ScreenHelper.U32Rect();
+        ScreenHelper.U32Point origin = new ScreenHelper.U32Point();
         if (!ScreenHelper.GetClientRect(handle, ref rect)
             || !ScreenHelper.ClientToScreen(handle, ref origin)
             || rect.Width <= 0 || rect.Height <= 0)

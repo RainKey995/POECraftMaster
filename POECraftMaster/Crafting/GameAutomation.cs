@@ -14,8 +14,8 @@ internal sealed partial class GameAutomation(IntPtr gameWindow, Rectangle bounds
     public void SelectCurrencyStash(CancellationToken token)
     {
         Check(token);
-        using (global::POECraftMaster.Crafting.CurrencyStashSelectionForm selection = new CurrencyStashSelectionForm(bounds, token,
-            () => TryGetBounds(gameWindow, out global::System.Drawing.Rectangle current) && current == bounds))
+        using (CurrencyStashSelectionForm selection = new CurrencyStashSelectionForm(bounds, token,
+            () => TryGetBounds(gameWindow, out Rectangle current) && current == bounds))
         {
             if (selection.ShowDialog() != DialogResult.OK)
                 throw new OperationCanceledException("已取消仓库区域选择。", token);
@@ -35,14 +35,14 @@ internal sealed partial class GameAutomation(IntPtr gameWindow, Rectangle bounds
             throw new OperationCanceledException("已按 F12 停止。", token);
         if (ScreenHelper.GetForegroundWindow() != gameWindow || ScreenHelper.IsIconic(gameWindow))
             throw new OperationCanceledException("游戏失去焦点，已停止。", token);
-        if (!TryGetBounds(gameWindow, out global::System.Drawing.Rectangle current) || current != bounds)
+        if (!TryGetBounds(gameWindow, out Rectangle current) || current != bounds)
             throw new OperationCanceledException("游戏窗口位置或尺寸已改变，请重新开始。", token);
     }
 
     public static bool TryGetBounds(IntPtr handle, out Rectangle bounds)
     {
-        global::POECraftMaster.Helper.ScreenHelper.U32Rect rect = new ScreenHelper.U32Rect();
-        global::POECraftMaster.Helper.ScreenHelper.U32Point origin = new ScreenHelper.U32Point();
+        ScreenHelper.U32Rect rect = new ScreenHelper.U32Rect();
+        ScreenHelper.U32Point origin = new ScreenHelper.U32Point();
         bounds = Rectangle.Empty;
         if (handle == IntPtr.Zero || !ScreenHelper.GetClientRect(handle, ref rect)
             || !ScreenHelper.ClientToScreen(handle, ref origin) || rect.Width <= 0 || rect.Height <= 0)
@@ -53,7 +53,7 @@ internal sealed partial class GameAutomation(IntPtr gameWindow, Rectangle bounds
 
     public void Wait(int milliseconds, CancellationToken token)
     {
-        global::System.Diagnostics.Stopwatch timer = Stopwatch.StartNew();
+        Stopwatch timer = Stopwatch.StartNew();
         do
         {
             Check(token);
@@ -74,7 +74,7 @@ internal sealed partial class GameAutomation(IntPtr gameWindow, Rectangle bounds
     {
         Check(token);
         CurrencyStashRegion.Validate(_stashBounds, bounds.Size);
-        global::System.Drawing.Rectangle screenStash = _stashBounds;
+        Rectangle screenStash = _stashBounds;
         screenStash.Offset(bounds.Location);
         Move(currency, token, screenStash);
         Click(true, token);
@@ -116,7 +116,7 @@ internal sealed partial class GameAutomation(IntPtr gameWindow, Rectangle bounds
             // Release only the keys injected by this operation, including partial SendInput failure.
             SendInput(3, [Key(0x43, true), Key(0x12, true), Key(0x11, true)], Marshal.SizeOf<Input>());
         }
-        global::System.Diagnostics.Stopwatch timer = Stopwatch.StartNew();
+        Stopwatch timer = Stopwatch.StartNew();
         while (timer.ElapsedMilliseconds < 1500)
         {
             Wait(30, token);

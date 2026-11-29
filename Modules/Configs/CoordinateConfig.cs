@@ -481,14 +481,14 @@ public sealed record CoordinateConfig
     {
         if (SchemaVersion is not (1 or 2)) throw new ArgumentException($"不支持的坐标配置版本：{SchemaVersion}，当前支持 1、2。");
         if (Units != "percent") throw new ArgumentException("坐标配置 units 必须为 percent（百分比）。");
-        global::System.Collections.Generic.IEnumerable<global::POECraftMaster.Modules.Configs.CalibrationPoint?> points = GetType().GetProperties()
+        IEnumerable<CalibrationPoint?> points = GetType().GetProperties()
             .Where(property => property.PropertyType == typeof(CalibrationPoint))
             .Select(property => property.GetValue(this) as CalibrationPoint);
         if (points.Any(point => point != null && !point.ToRelative().IsValid))
             throw new ArgumentException("坐标 x、y 必须是大于 0 且小于 100 的有限数字。");
         if (InventoryOrigin == null || InventoryStep == null)
             throw new ArgumentException("背包原点和步长不能为空。");
-        global::POECraftMaster.Crafting.RelativePoint lastSlot = new RelativePoint(InventoryOrigin.X / 100 + 11 * InventoryStep.X / 100,
+        RelativePoint lastSlot = new RelativePoint(InventoryOrigin.X / 100 + 11 * InventoryStep.X / 100,
             InventoryOrigin.Y / 100 + 4 * InventoryStep.Y / 100);
         if (!lastSlot.IsValid) throw new ArgumentException("背包起点和步长使背包格子超出游戏客户区。");
     }

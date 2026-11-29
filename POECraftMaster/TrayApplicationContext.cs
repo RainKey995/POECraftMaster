@@ -59,7 +59,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
 
     private Task<T> RunOnTrayThread<T>(Func<T> action)
     {
-        global::System.Threading.Tasks.TaskCompletionSource<T> result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        TaskCompletionSource<T> result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
         _dispatcher.BeginInvoke(() =>
         {
             try
@@ -76,7 +76,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
 
     private void CheckOverlay(object? sender, EventArgs e)
     {
-        global::POECraftMaster.Crafting.CraftProgress progress = _overlay.CraftProgress;
+        Crafting.CraftProgress progress = _overlay.CraftProgress;
         _stopCrafting.Enabled = progress.Running;
         _trayIcon.Text = progress.Running
             ? $"POECraftMaster 制作中 {progress.Completed}/{progress.Total}，{progress.Attempts} 轮"

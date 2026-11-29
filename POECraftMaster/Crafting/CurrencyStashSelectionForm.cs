@@ -101,7 +101,7 @@ internal sealed class CurrencyStashSelectionForm : Form
             new Rectangle(16, 16, Math.Max(1, ClientSize.Width - 32), 80), Color.White,
             TextFormatFlags.WordBreak | TextFormatFlags.NoPadding);
         if (_preview.Width <= 0 || _preview.Height <= 0) return;
-        using global::System.Drawing.Pen pen = new Pen(Color.Lime, 3);
+        using Pen pen = new Pen(Color.Lime, 3);
         e.Graphics.DrawRectangle(pen, _preview);
         TextRenderer.DrawText(e.Graphics, $"{_preview.Width} × {_preview.Height}", Font,
             new Point(_preview.Left + 6, _preview.Top + 6), Color.Lime);

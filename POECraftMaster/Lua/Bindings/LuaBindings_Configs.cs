@@ -14,9 +14,9 @@ internal sealed partial class LuaBindings
         RegisterAffixesConfig();
         RegisterBag();
         RegisterAffixes();
-        global::MoonSharp.Interpreter.Table metatable = new Table(api.OwnerScript);
+        Table metatable = new Table(api.OwnerScript);
         metatable["__index"] = DynValue.NewCallback((_, args) =>
-            args[1].Type == DataType.String && _configBindings.TryGetValue(args[1].String, out global::System.Func<global::MoonSharp.Interpreter.Script, global::MoonSharp.Interpreter.DynValue>? binding)
+            args[1].Type == DataType.String && _configBindings.TryGetValue(args[1].String, out Func<Script, DynValue>? binding)
                 ? binding(api.OwnerScript) : DynValue.Nil);
         api.MetaTable = metatable;
     }

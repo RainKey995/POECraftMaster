@@ -10,7 +10,7 @@ internal sealed record AccountConfig(string AccountName = "", string Cookie = ""
         if (string.IsNullOrWhiteSpace(contents))
             return null;
 
-        global::POECraftMaster.Modules.Configs.AccountConfig config = JsonSerializer.Deserialize<AccountConfig>(contents)
+        AccountConfig config = JsonSerializer.Deserialize<AccountConfig>(contents)
             ?? throw new InvalidDataException("账号配置必须是 JSON 对象。");
         return new AccountConfig(config.AccountName ?? "", config.Cookie ?? "");
     }

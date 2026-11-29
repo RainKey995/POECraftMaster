@@ -21,13 +21,13 @@ public sealed class CraftRunner : IDisposable
             if (_thread?.IsAlive == true) throw new InvalidOperationException("制作任务正在运行。");
             _cancellation?.Dispose();
             _cancellation = new CancellationTokenSource();
-            global::System.Threading.CancellationToken token = _cancellation.Token;
+            CancellationToken token = _cancellation.Token;
             _progress = new CraftProgress(true, "1 秒后开始；F12 或托盘菜单停止", Total: options.SelectedSlots.Distinct().Count());
             _thread = new Thread(() =>
             {
                 try
                 {
-                    global::POECraftMaster.Crafting.GameAutomation game = new GameAutomation(gameWindow, bounds);
+                    GameAutomation game = new GameAutomation(gameWindow, bounds);
                     if (luaSource == null)
                         Execute(options, game, token, progress => Volatile.Write(ref _progress, progress));
                     else
@@ -63,9 +63,9 @@ public sealed class CraftRunner : IDisposable
         string? error = options.Validate();
         if (error != null) throw new ArgumentException(error);
         int[] slots = options.SelectedSlots.Distinct().Order().ToArray();
-        global::POECraftMaster.Operations.AtomicOperations operations = AtomicOperationManager.Instance.Create(game, options, token);
+        AtomicOperations operations = AtomicOperationManager.Instance.Create(game, options, token);
         int completed = 0, attempts = 0;
-        global::System.Collections.Generic.List<int> rejectedSlots = new List<int>();
+        List<int> rejectedSlots = new List<int>();
         // Publish fresh snapshots so cancellation/error handlers retain all detected rejections.
         void Publish(CraftProgress progress) => report(progress with { RejectedSlots = rejectedSlots.ToArray() });
         string lastText = "";

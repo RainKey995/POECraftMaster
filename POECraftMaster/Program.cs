@@ -11,8 +11,8 @@ internal static class Program
     {
         ApplicationConfiguration.Initialize();
         _ = ConfigurationManager.Instance;
-        using global::POECraftMaster.PoeOverlay overlay = new PoeOverlay();
-        using global::POECraftMaster.TrayApplicationContext tray = new TrayApplicationContext(overlay);
+        using PoeOverlay overlay = new PoeOverlay();
+        using TrayApplicationContext tray = new TrayApplicationContext(overlay);
         Application.Run(tray);
     }
 }

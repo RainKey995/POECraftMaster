@@ -60,7 +60,7 @@ internal sealed class AffixManager : Singleton<AffixManager>
 
     private void ApplySelected()
     {
-        if (!Store.Profiles.TryGetValue(_selectedProfile, out global::POECraftMaster.Crafting.CraftOptions? options))
+        if (!Store.Profiles.TryGetValue(_selectedProfile, out CraftOptions? options))
             throw new ArgumentException("请先选择方案。");
         TargetAffixes = options.Affixes ?? "";
         _name = _selectedProfile;
@@ -69,7 +69,7 @@ internal sealed class AffixManager : Singleton<AffixManager>
 
     private void Save(string name)
     {
-        global::POECraftMaster.Crafting.CraftOptions options = Store.Profiles.TryGetValue(name.Trim(), out global::POECraftMaster.Crafting.CraftOptions? existing)
+        CraftOptions options = Store.Profiles.TryGetValue(name.Trim(), out CraftOptions? existing)
             ? existing : new CraftOptions();
         Store.Save(name, options with { Mode = CraftMode.Alteration, Affixes = TargetAffixes });
     }
