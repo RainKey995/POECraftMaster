@@ -38,18 +38,18 @@ internal sealed class ConfigurationManager : Singleton<ConfigurationManager>
     {
         Directory.CreateDirectory(LuaDirectoryPath);
         Profiles = new CraftProfileStore(ProfilesPath);
-        Coordinates = Load(() => CoordinateConfigFile.Load(CoordinatesPath), out var coordinatesError);
+        Coordinates = Load(() => CoordinateConfigFile.Load(CoordinatesPath), out string? coordinatesError);
         CoordinatesError = coordinatesError;
         DefaultAccount = Load(() =>
         {
             if (!File.Exists(AccountPath))
                 new AccountConfig().Save(AccountPath, overwrite: false);
             return ReadAccount(AccountPath);
-        }, out var accountError);
+        }, out string? accountError);
         AccountError = accountError;
         Hotkey = Load(() => File.Exists(HotkeyPath)
             ? JsonSerializer.Deserialize<HotkeySettings>(File.ReadAllText(HotkeyPath))
-            : new HotkeySettings(), out var hotkeyError) ?? new HotkeySettings();
+            : new HotkeySettings(), out string? hotkeyError) ?? new HotkeySettings();
         HotkeyError = hotkeyError == null ? "" : "无法读取快捷键配置，已使用默认值。";
     }
 

@@ -34,7 +34,7 @@ internal sealed class AccountSettingsPanel
     {
         if (_fileDialog?.IsCompleted == true)
         {
-            var dialog = _fileDialog;
+            global::System.Threading.Tasks.Task<string?> dialog = _fileDialog;
             _fileDialog = null;
             RunFileAction(() =>
             {
@@ -90,7 +90,7 @@ internal sealed class AccountSettingsPanel
 
     private void Save(string path)
     {
-        var account = new AccountConfig(_accountName, _cookie);
+        global::POECraftMaster.Modules.Configs.AccountConfig account = new AccountConfig(_accountName, _cookie);
         _config.SaveAccount(path, account);
         _path = path;
         _hasConfig = true;
@@ -110,7 +110,7 @@ internal sealed class AccountSettingsPanel
     {
         try
         {
-            var characters = await PoeApiClient.Instance.GetCharactersAsync(account).ConfigureAwait(false);
+            global::System.Collections.Generic.IReadOnlyList<global::POECraftMaster.PoeCharacter> characters = await PoeApiClient.Instance.GetCharactersAsync(account).ConfigureAwait(false);
             return characters.Where(character => character != null && !string.IsNullOrWhiteSpace(character.Name)).ToArray();
         }
         catch (Exception exception) when (exception is HttpRequestException or IOException
@@ -133,7 +133,7 @@ internal sealed class AccountSettingsPanel
         if (_characters.Count == 0 || !ImGui.BeginCombo("角色", _selectedCharacter ?? "请选择角色"))
             return;
 
-        foreach (var character in _characters)
+        foreach (global::POECraftMaster.PoeCharacter character in _characters)
         {
             bool selected = character.Name == _selectedCharacter;
             if (ImGui.Selectable(character.Name, selected))

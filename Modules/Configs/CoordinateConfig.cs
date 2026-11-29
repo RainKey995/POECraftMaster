@@ -3,17 +3,6 @@ using System.Text.Json;
 
 namespace POECraftMaster.Modules.Configs;
 
-// This DTO is deliberately separate from CraftOptions so the file format can evolve independently.
-public sealed record CalibrationPoint
-{
-    public string CnName { get; init; } = "";
-    public required float X { get; init; }
-    public required float Y { get; init; }
-
-    public static CalibrationPoint From(RelativePoint point) => new() { X = point.X * 100, Y = point.Y * 100 };
-    public RelativePoint ToRelative() => new(X / 100, Y / 100);
-}
-
 public sealed record CoordinateConfig
 {
     public required int SchemaVersion { get; init; }
@@ -492,58 +481,15 @@ public sealed record CoordinateConfig
     {
         if (SchemaVersion is not (1 or 2)) throw new ArgumentException($"不支持的坐标配置版本：{SchemaVersion}，当前支持 1、2。");
         if (Units != "percent") throw new ArgumentException("坐标配置 units 必须为 percent（百分比）。");
-        var points = GetType().GetProperties()
+        global::System.Collections.Generic.IEnumerable<global::POECraftMaster.Modules.Configs.CalibrationPoint?> points = GetType().GetProperties()
             .Where(property => property.PropertyType == typeof(CalibrationPoint))
             .Select(property => property.GetValue(this) as CalibrationPoint);
         if (points.Any(point => point != null && !point.ToRelative().IsValid))
             throw new ArgumentException("坐标 x、y 必须是大于 0 且小于 100 的有限数字。");
         if (InventoryOrigin == null || InventoryStep == null)
             throw new ArgumentException("背包原点和步长不能为空。");
-        var lastSlot = new RelativePoint(InventoryOrigin.X / 100 + 11 * InventoryStep.X / 100,
+        global::POECraftMaster.Crafting.RelativePoint lastSlot = new RelativePoint(InventoryOrigin.X / 100 + 11 * InventoryStep.X / 100,
             InventoryOrigin.Y / 100 + 4 * InventoryStep.Y / 100);
         if (!lastSlot.IsValid) throw new ArgumentException("背包起点和步长使背包格子超出游戏客户区。");
     }
-}
-
-public static class CoordinateConfigFile
-{
-    public static string DefaultPath => ConfigurationManager.CoordinatesPath;
-
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        PropertyNameCaseInsensitive = true,
-        WriteIndented = true,
-        ReadCommentHandling = JsonCommentHandling.Skip,
-        AllowTrailingCommas = true,
-        Converters = { new TwoDecimalFloatConverter() }
-    };
-
-    public static CoordinateConfig Load(string path)
-    {
-        var config = JsonSerializer.Deserialize<CoordinateConfig>(File.ReadAllText(path), JsonOptions)
-            ?? throw new JsonException("坐标配置不能为空。");
-        config.Validate();
-        return config;
-    }
-
-    public static void Save(string path, CoordinateConfig config)
-    {
-        config.Validate();
-        string fullPath = Path.GetFullPath(path);
-        Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-        string temporary = fullPath + ".tmp";
-        File.WriteAllText(temporary, JsonSerializer.Serialize(config, JsonOptions));
-        File.Move(temporary, fullPath, true);
-    }
-}
-
-// Keep percentage coordinates numeric while writing exactly two decimal places.
-internal sealed class TwoDecimalFloatConverter : System.Text.Json.Serialization.JsonConverter<float>
-{
-    public override float Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-        => reader.GetSingle();
-
-    public override void Write(Utf8JsonWriter writer, float value, JsonSerializerOptions options)
-        => writer.WriteRawValue(value.ToString("F2", System.Globalization.CultureInfo.InvariantCulture));
 }

@@ -13,7 +13,7 @@ internal sealed partial class LuaBindings
         api["bind_slider"] = DynValue.NewCallback((_, args) =>
         {
             string label = args.AsType(0, "bind_slider", DataType.String).String;
-            if (!_sliders.TryGetValue(label, out var slider))
+            if (!_sliders.TryGetValue(label, out global::POECraftMaster.Lua.LuaBindings.Slider? slider))
             {
                 if (_frozen)
                     throw new ScriptRuntimeException("Slider must be registered when loading the script.");
@@ -43,20 +43,13 @@ internal sealed partial class LuaBindings
 
     private void RenderSliders()
     {
-        foreach (var (label, slider) in _sliders)
+        foreach ((string label, global::POECraftMaster.Lua.LuaBindings.Slider slider) in _sliders)
             ImGui.SliderInt(label, ref slider.Value, slider.Minimum, slider.Maximum);
     }
 
     private void CopySlidersTo(LuaBindings snapshot)
     {
-        foreach (var (label, slider) in _sliders)
+        foreach ((string label, global::POECraftMaster.Lua.LuaBindings.Slider slider) in _sliders)
             snapshot._sliders.Add(label, new Slider(slider.Minimum, slider.Maximum, slider.Value));
-    }
-
-    private sealed class Slider(int minimum, int maximum, int value)
-    {
-        public int Minimum { get; } = minimum;
-        public int Maximum { get; } = maximum;
-        public int Value = value;
     }
 }

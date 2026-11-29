@@ -2,19 +2,6 @@ using System.Drawing;
 
 namespace POECraftMaster.Crafting;
 
-public enum CraftMode
-{
-    Alteration, // 改造 + 增幅
-    ScouringAndChance // 重铸 + 机会石
-}
-
-public readonly record struct RelativePoint(float X, float Y)
-{
-    public bool IsValid => float.IsFinite(X) && float.IsFinite(Y) && X > 0 && X < 1 && Y > 0 && Y < 1;
-    public Point ToScreen(Rectangle bounds) => new(bounds.Left + (int)(bounds.Width * X),
-        bounds.Top + (int)(bounds.Height * Y));
-}
-
 public sealed record CraftOptions
 {
     public CraftMode Mode { get; init; }
@@ -230,48 +217,4 @@ public sealed record CraftOptions
             || AffixMatcher.Rules(Affixes).Length < RequiredMatches)) return "有效词缀条数不能少于匹配数量（1～2）。";
         return null;
     }
-}
-
-public static class AffixMatcher
-{
-    public static string[] Rules(string? text) => (text ?? "").Split(['\r', '\n'],
-        StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-        .Distinct(StringComparer.Ordinal).ToArray();
-
-    // Retain the old full-word behavior as an ordinal substring match, fixing its overrun bug.
-    public static int Count(string text, string[] rules) => rules.Count(rule =>
-        text.Contains(rule, StringComparison.Ordinal));
-
-    public static bool Sparse(string text, string search)
-    {
-        int index = 0;
-        foreach (char character in text)
-            if (index < search.Length && character == search[index]) index++;
-        return index == search.Length;
-    }
-}
-
-public static class ItemRarity
-{
-    public static bool IsMagic(string text)
-    {
-        foreach (string line in text.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
-        {
-            string header = string.Concat(line.Where(character => !char.IsWhiteSpace(character)))
-                .Replace('：', ':');
-            int separator = header.IndexOf(':');
-            if (separator < 0) continue;
-            string name = header[..separator];
-            if (name != "稀有度" && !name.Equals("Rarity", StringComparison.OrdinalIgnoreCase)) continue;
-            string value = header[(separator + 1)..];
-            return value == "魔法" || value.Equals("Magic", StringComparison.OrdinalIgnoreCase);
-        }
-        return false;
-    }
-}
-
-public sealed record CraftProgress(bool Running = false, string Message = "就绪", int Completed = 0,
-    int Total = 0, int Attempts = 0, int Slot = -1, string ItemText = "")
-{
-    public int[] RejectedSlots { get; init; } = [];
 }

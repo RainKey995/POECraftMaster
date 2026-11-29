@@ -34,7 +34,7 @@ internal sealed class PoeApiClient : Singleton<PoeApiClient>
         if (cookie.Length == 0 || cookie.Contains('\r') || cookie.Contains('\n'))
             throw new ArgumentException("请填写单行 Cookie 请求头值。", nameof(account));
 
-        using var request = new HttpRequestMessage(HttpMethod.Post,
+        using HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post,
             "https://poe.game.qq.com/character-window/get-characters");
         request.Headers.Accept.ParseAdd("application/json");
         request.Headers.Add("Cookie", cookie);
@@ -44,7 +44,7 @@ internal sealed class PoeApiClient : Singleton<PoeApiClient>
             ["realm"] = "pc"
         });
 
-        using var response = await _http.SendAsync(request, cancellationToken).ConfigureAwait(false);
+        using HttpResponseMessage response = await _http.SendAsync(request, cancellationToken).ConfigureAwait(false);
         if (response.StatusCode == HttpStatusCode.Unauthorized)
             throw new HttpRequestException("国服登录会话无效或已过期，请更新 Cookie。", null, response.StatusCode);
         if (response.StatusCode == HttpStatusCode.Forbidden)
@@ -57,7 +57,7 @@ internal sealed class PoeApiClient : Singleton<PoeApiClient>
         }
         response.EnsureSuccessStatusCode();
 
-        await using var body = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
+        await using Stream body = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
         try
         {
             return await JsonSerializer.DeserializeAsync<PoeCharacter[]>(body, cancellationToken: cancellationToken)
@@ -70,8 +70,3 @@ internal sealed class PoeApiClient : Singleton<PoeApiClient>
     }
 }
 
-internal sealed record PoeCharacter(
-    [property: JsonPropertyName("name"), JsonRequired] string Name,
-    [property: JsonPropertyName("league")] string? League,
-    [property: JsonPropertyName("class")] string? Class,
-    [property: JsonPropertyName("level")] int Level);

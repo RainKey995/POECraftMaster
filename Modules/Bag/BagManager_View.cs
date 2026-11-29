@@ -30,7 +30,7 @@ public sealed partial class BagManager
             {
                 if (column != 0) ImGui.SameLine();
                 int slot = BagManager.Instance.GetSlot(column, row);
-                var position = ImGui.GetCursorScreenPos();
+                global::System.Numerics.Vector2 position = ImGui.GetCursorScreenPos();
                 if (ImGui.InvisibleButton($"slot{slot}", new Vector2(cell))) selection[slot] = !selection[slot];
                 ImGui.GetWindowDrawList().AddImage(selection[slot] ? _selectedGrid : _grid,
                     position, position + new Vector2(cell), Vector2.Zero, Vector2.One,

@@ -7,23 +7,15 @@ using POECraftMaster.Helper;
 
 namespace POECraftMaster.Crafting;
 
-public interface IGameAutomation
-{
-    void SelectCurrencyStash(CancellationToken token) { }
-    void Wait(int milliseconds, CancellationToken token);
-    void UseCurrency(RelativePoint currency, RelativePoint item, int interval, CancellationToken token);
-    string ReadItem(RelativePoint item, CancellationToken token);
-}
-
-internal sealed class GameAutomation(IntPtr gameWindow, Rectangle bounds) : IGameAutomation
+internal sealed partial class GameAutomation(IntPtr gameWindow, Rectangle bounds) : IGameAutomation
 {
     private Rectangle _stashBounds;
 
     public void SelectCurrencyStash(CancellationToken token)
     {
         Check(token);
-        using (var selection = new CurrencyStashSelectionForm(bounds, token,
-            () => TryGetBounds(gameWindow, out var current) && current == bounds))
+        using (global::POECraftMaster.Crafting.CurrencyStashSelectionForm selection = new CurrencyStashSelectionForm(bounds, token,
+            () => TryGetBounds(gameWindow, out global::System.Drawing.Rectangle current) && current == bounds))
         {
             if (selection.ShowDialog() != DialogResult.OK)
                 throw new OperationCanceledException("已取消仓库区域选择。", token);
@@ -43,14 +35,14 @@ internal sealed class GameAutomation(IntPtr gameWindow, Rectangle bounds) : IGam
             throw new OperationCanceledException("已按 F12 停止。", token);
         if (ScreenHelper.GetForegroundWindow() != gameWindow || ScreenHelper.IsIconic(gameWindow))
             throw new OperationCanceledException("游戏失去焦点，已停止。", token);
-        if (!TryGetBounds(gameWindow, out var current) || current != bounds)
+        if (!TryGetBounds(gameWindow, out global::System.Drawing.Rectangle current) || current != bounds)
             throw new OperationCanceledException("游戏窗口位置或尺寸已改变，请重新开始。", token);
     }
 
     public static bool TryGetBounds(IntPtr handle, out Rectangle bounds)
     {
-        var rect = new ScreenHelper.U32Rect();
-        var origin = new ScreenHelper.U32Point();
+        global::POECraftMaster.Helper.ScreenHelper.U32Rect rect = new ScreenHelper.U32Rect();
+        global::POECraftMaster.Helper.ScreenHelper.U32Point origin = new ScreenHelper.U32Point();
         bounds = Rectangle.Empty;
         if (handle == IntPtr.Zero || !ScreenHelper.GetClientRect(handle, ref rect)
             || !ScreenHelper.ClientToScreen(handle, ref origin) || rect.Width <= 0 || rect.Height <= 0)
@@ -61,7 +53,7 @@ internal sealed class GameAutomation(IntPtr gameWindow, Rectangle bounds) : IGam
 
     public void Wait(int milliseconds, CancellationToken token)
     {
-        var timer = Stopwatch.StartNew();
+        global::System.Diagnostics.Stopwatch timer = Stopwatch.StartNew();
         do
         {
             Check(token);
@@ -82,7 +74,7 @@ internal sealed class GameAutomation(IntPtr gameWindow, Rectangle bounds) : IGam
     {
         Check(token);
         CurrencyStashRegion.Validate(_stashBounds, bounds.Size);
-        var screenStash = _stashBounds;
+        global::System.Drawing.Rectangle screenStash = _stashBounds;
         screenStash.Offset(bounds.Location);
         Move(currency, token, screenStash);
         Click(true, token);
@@ -124,7 +116,7 @@ internal sealed class GameAutomation(IntPtr gameWindow, Rectangle bounds) : IGam
             // Release only the keys injected by this operation, including partial SendInput failure.
             SendInput(3, [Key(0x43, true), Key(0x12, true), Key(0x11, true)], Marshal.SizeOf<Input>());
         }
-        var timer = Stopwatch.StartNew();
+        global::System.Diagnostics.Stopwatch timer = Stopwatch.StartNew();
         while (timer.ElapsedMilliseconds < 1500)
         {
             Wait(30, token);
@@ -158,25 +150,6 @@ internal sealed class GameAutomation(IntPtr gameWindow, Rectangle bounds) : IGam
     {
         if (SendInput((uint)inputs.Length, inputs, Marshal.SizeOf<Input>()) != inputs.Length)
             throw new InvalidOperationException("发送游戏输入失败，请确认游戏与工具的运行权限一致。");
-    }
-
-    [StructLayout(LayoutKind.Sequential)] private struct Input { public uint Type; public InputUnion Data; }
-    [StructLayout(LayoutKind.Explicit)] private struct InputUnion
-    {
-        [FieldOffset(0)] public MouseInput Mouse;
-        [FieldOffset(0)] public KeyboardInput Keyboard;
-    }
-    [StructLayout(LayoutKind.Sequential)] private struct MouseInput
-    {
-        public int X, Y;
-        public uint MouseData, Flags, Time;
-        public UIntPtr ExtraInfo;
-    }
-    [StructLayout(LayoutKind.Sequential)] private struct KeyboardInput
-    {
-        public ushort Key, Scan;
-        public uint Flags, Time;
-        public UIntPtr ExtraInfo;
     }
     [DllImport("user32.dll", SetLastError = true)] private static extern uint SendInput(uint count, Input[] inputs, int size);
     [DllImport("user32.dll", SetLastError = true)] [return: MarshalAs(UnmanagedType.Bool)]

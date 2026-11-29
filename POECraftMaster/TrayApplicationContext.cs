@@ -44,7 +44,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
     }
 
     private Task<string> SaveHotkey(HotkeySettings settings)
-        => RunOnTrayThread(() => _hotkey.TryApply(settings, out var error) ? "快捷键已保存并生效。" : error);
+        => RunOnTrayThread(() => _hotkey.TryApply(settings, out string error) ? "快捷键已保存并生效。" : error);
 
     private Task<string?> ChooseAccountFile(bool save, string path)
         => RunOnTrayThread<string?>(() =>
@@ -59,7 +59,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
 
     private Task<T> RunOnTrayThread<T>(Func<T> action)
     {
-        var result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
+        global::System.Threading.Tasks.TaskCompletionSource<T> result = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
         _dispatcher.BeginInvoke(() =>
         {
             try
@@ -76,7 +76,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
 
     private void CheckOverlay(object? sender, EventArgs e)
     {
-        var progress = _overlay.CraftProgress;
+        global::POECraftMaster.Crafting.CraftProgress progress = _overlay.CraftProgress;
         _stopCrafting.Enabled = progress.Running;
         _trayIcon.Text = progress.Running
             ? $"POECraftMaster 制作中 {progress.Completed}/{progress.Total}，{progress.Attempts} 轮"

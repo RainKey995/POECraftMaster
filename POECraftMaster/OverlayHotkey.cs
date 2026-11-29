@@ -20,7 +20,7 @@ internal sealed class OverlayHotkey : NativeWindow, IDisposable
         Settings = _config.Hotkey;
         Status = _config.HotkeyError;
 
-        if (TryRegister(Settings, 1, out var error))
+        if (TryRegister(Settings, 1, out string error))
             _registeredId = 1;
         else
             Status = error;

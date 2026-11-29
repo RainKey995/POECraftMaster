@@ -21,7 +21,7 @@ internal sealed partial class LuaBindings
 
     public LuaBindings Snapshot()
     {
-        var snapshot = new LuaBindings { _frozen = true };
+        global::POECraftMaster.Lua.LuaBindings snapshot = new LuaBindings { _frozen = true };
         CopySlidersTo(snapshot);
         CopyConfigsTo(snapshot);
         CopyBagTo(snapshot);

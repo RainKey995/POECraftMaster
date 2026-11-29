@@ -1,11 +1,11 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 
 namespace POECraftMaster.Helper;
 
 /// <summary>
 /// 窗口类,与窗口相关的所有方法
 /// </summary>
-public static class ScreenHelper
+public static partial class ScreenHelper
 {
     private const int GwlExStyle = -20;
     private const int WsExToolWindow = 0x00000080;
@@ -33,24 +33,6 @@ public static class ScreenHelper
 
     [DllImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)]
     private static extern int SetWindowLong(IntPtr hWnd, int index, int value);
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct U32Rect
-    {
-        public int left;
-        public int top;
-        public int right;
-        public int bottom;
-        public int Width => right - left;
-        public int Height => bottom - top;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    public struct U32Point
-    {
-        public int x;
-        public int y;
-    }
 
     [DllImport("user32")]
     public static extern IntPtr WindowFromPoint(U32Point point);

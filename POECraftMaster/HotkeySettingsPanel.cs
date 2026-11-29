@@ -63,7 +63,7 @@ internal sealed class HotkeySettingsPanel(
 
     private void RecordShortcut()
     {
-        var heldKeys = ReadHeldKeys();
+        global::System.Collections.Generic.HashSet<global::System.Windows.Forms.Keys> heldKeys = ReadHeldKeys();
         if (heldKeys.Contains(Keys.Escape) && !_heldKeys.Contains(Keys.Escape))
         {
             CancelRecording();

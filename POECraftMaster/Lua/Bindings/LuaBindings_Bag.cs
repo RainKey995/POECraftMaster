@@ -14,8 +14,8 @@ internal sealed partial class LuaBindings
         _configBindings["bind_bag"] = script =>
         {
             HasBag = true;
-            var bag = new Table(script);
-            var slots = new Table(script);
+            global::MoonSharp.Interpreter.Table bag = new Table(script);
+            global::MoonSharp.Interpreter.Table slots = new Table(script);
             foreach (int slot in BagSlots)
                 slots.Append(DynValue.NewNumber(slot));
             bag["selected_slots"] = slots;

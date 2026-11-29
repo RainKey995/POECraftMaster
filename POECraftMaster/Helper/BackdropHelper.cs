@@ -2,18 +2,18 @@ using System.Runtime.InteropServices;
 
 namespace POECraftMaster.Helper;
 
-internal static class BackdropHelper
+internal static partial class BackdropHelper
 {
     // Accent blur is used because DwmEnableBlurBehindWindow no longer blurs on Windows 8+.
     // This optional Windows composition API may be unavailable; keep a tinted fallback.
     public static bool SetBlur(IntPtr windowHandle, bool enabled)
     {
-        var policy = new AccentPolicy { State = enabled ? 3 : 0 }; // BLURBEHIND / DISABLED
-        var pointer = Marshal.AllocHGlobal(Marshal.SizeOf<AccentPolicy>());
+        global::POECraftMaster.Helper.BackdropHelper.AccentPolicy policy = new AccentPolicy { State = enabled ? 3 : 0 }; // BLURBEHIND / DISABLED
+        nint pointer = Marshal.AllocHGlobal(Marshal.SizeOf<AccentPolicy>());
         try
         {
             Marshal.StructureToPtr(policy, pointer, false);
-            var data = new CompositionAttributeData
+            global::POECraftMaster.Helper.BackdropHelper.CompositionAttributeData data = new CompositionAttributeData
             {
                 Attribute = 19, // WCA_ACCENT_POLICY
                 Data = pointer,
@@ -29,23 +29,6 @@ internal static class BackdropHelper
         {
             Marshal.FreeHGlobal(pointer);
         }
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct AccentPolicy
-    {
-        public int State;
-        public int Flags;
-        public uint GradientColor;
-        public int AnimationId;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct CompositionAttributeData
-    {
-        public int Attribute;
-        public IntPtr Data;
-        public nuint Size;
     }
 
     [DllImport("user32.dll")]
