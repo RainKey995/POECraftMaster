@@ -4,16 +4,11 @@ public static class ItemProperty
 {
     public static bool IsRarity(ItemRarity rarity, string itemText)
     {
-        string expectedValue = rarity switch
-        {
-            ItemRarity.Normal => "普通",
-            ItemRarity.Magic => "魔法",
-            ItemRarity.Rare => "稀有",
-            ItemRarity.Unique => "传奇",
-            _ => string.Empty
-        };
-        if (expectedValue.Length == 0) return false;
+        return rarity != ItemRarity.Unknow && GetRarity(itemText) == rarity;
+    }
 
+    public static ItemRarity GetRarity(string itemText)
+    {
         foreach (string line in itemText.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
         {
             string header = string.Concat(line.Where(character => !char.IsWhiteSpace(character)))
@@ -23,8 +18,15 @@ public static class ItemProperty
             string name = header[..separator];
             if (name != "稀有度" && !name.Equals("Rarity", StringComparison.OrdinalIgnoreCase)) continue;
             string value = header[(separator + 1)..];
-            return value == expectedValue || value.Equals(rarity.ToString(), StringComparison.OrdinalIgnoreCase);
+            return value.ToLowerInvariant() switch
+            {
+                "普通" or "normal" => ItemRarity.Normal,
+                "魔法" or "magic" => ItemRarity.Magic,
+                "稀有" or "rare" => ItemRarity.Rare,
+                "传奇" or "unique" => ItemRarity.Unique,
+                _ => ItemRarity.Unknow
+            };
         }
-        return false;
+        return ItemRarity.Unknow;
     }
 }

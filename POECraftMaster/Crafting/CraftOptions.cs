@@ -15,55 +15,32 @@ public sealed record CraftOptions
     public RelativePoint InventoryOrigin { get; init; }
     public RelativePoint InventoryStep { get; init; }
     public RelativePoint ScrollFragment { get; init; }
-    public RelativePoint ScrollofWisdom { get; init; }
     public RelativePoint PortalScroll { get; init; }
-    public RelativePoint OrbofTransmutation { get; init; }
     public RelativePoint TransmutationShard { get; init; }
-    public RelativePoint OrbofAlteration { get; init; }
     public RelativePoint AlterationShard { get; init; }
-    public RelativePoint OrbofAnnulment { get; init; }
-    public RelativePoint AnnulmentShard { get; init; }
-    public RelativePoint OrbofChance { get; init; }
-    public RelativePoint OrbofAugmentation { get; init; }
     public RelativePoint FracturingOrb { get; init; }
     public RelativePoint FracturingShard { get; init; }
     public RelativePoint JewellersOrb { get; init; }
     public RelativePoint AncientOrb { get; init; }
-    public RelativePoint OrbofFusing { get; init; }
-    public RelativePoint OrbofBinding { get; init; }
     public RelativePoint ChromaticOrb { get; init; }
     public RelativePoint HinekorasLock { get; init; }
     public RelativePoint EnkindlingOrb { get; init; }
     public RelativePoint InstillingOrb { get; init; }
     public RelativePoint ExaltedOrb { get; init; }
-    public RelativePoint ExaltedShard { get; init; }
-    public RelativePoint MirrorofKalandra { get; init; }
     public RelativePoint MirrorShard { get; init; }
     public RelativePoint BlacksmithsWhetstone { get; init; }
     public RelativePoint ArmourersScrap { get; init; }
     public RelativePoint GlassblowersBauble { get; init; }
     public RelativePoint GemcuttersPrism { get; init; }
     public RelativePoint RegalOrb { get; init; }
-    public RelativePoint RegalShard { get; init; }
-    public RelativePoint OrbofAlchemy { get; init; }
     public RelativePoint AlchemyShard { get; init; }
     public RelativePoint ChaosOrb { get; init; }
-    public RelativePoint ChaosShard { get; init; }
     public RelativePoint BlessedOrb { get; init; }
     public RelativePoint DivineOrb { get; init; }
-    public RelativePoint OrbofScouring { get; init; }
     public RelativePoint SacredOrb { get; init; }
-    public RelativePoint DivinationCards { get; init; }
     public RelativePoint VaalOrb { get; init; }
-    public RelativePoint OrbofRegret { get; init; }
-    public RelativePoint OrbofUnmaking { get; init; }
     public RelativePoint VeiledExaltedOrb { get; init; }
     public RelativePoint VeiledChaosOrb { get; init; }
-    public RelativePoint EquipSlot { get; init; }
-    public RelativePoint DefaultUIButton { get; init; }
-    public RelativePoint OtherWorldUIButton { get; init; }
-    public RelativePoint SeasonUIButton { get; init; }
-
     public RelativePoint OrbOfAugmentation { get; init; }
     public RelativePoint OrbOfChance { get; init; }
     public RelativePoint MirrorOfKalandra { get; init; }
@@ -196,22 +173,148 @@ public sealed record CraftOptions
         if (IntervalMs is < 50 or > 2000) return "操作间隔应为 50～2000 毫秒。";
         if (MaxAttempts is < 1 or > 100000) return "次数上限应为 1～100000。";
         if (!InventoryOrigin.IsValid || !InventoryStep.IsValid || !ScrollFragment.IsValid
-            || !ScrollofWisdom.IsValid || !PortalScroll.IsValid || !OrbofTransmutation.IsValid
-            || !TransmutationShard.IsValid || !OrbofAlteration.IsValid || !AlterationShard.IsValid
-            || !OrbofAnnulment.IsValid || !AnnulmentShard.IsValid || !OrbofChance.IsValid
-            || !OrbofAugmentation.IsValid || !FracturingOrb.IsValid || !FracturingShard.IsValid
-            || !JewellersOrb.IsValid || !AncientOrb.IsValid || !OrbofFusing.IsValid
-            || !OrbofBinding.IsValid || !ChromaticOrb.IsValid || !HinekorasLock.IsValid
-            || !EnkindlingOrb.IsValid || !InstillingOrb.IsValid || !ExaltedOrb.IsValid
-            || !ExaltedShard.IsValid || !MirrorofKalandra.IsValid || !MirrorShard.IsValid
-            || !BlacksmithsWhetstone.IsValid || !ArmourersScrap.IsValid || !GlassblowersBauble.IsValid
-            || !GemcuttersPrism.IsValid || !RegalOrb.IsValid || !RegalShard.IsValid
-            || !OrbofAlchemy.IsValid || !AlchemyShard.IsValid || !ChaosOrb.IsValid
-            || !ChaosShard.IsValid || !BlessedOrb.IsValid || !DivineOrb.IsValid
-            || !OrbofScouring.IsValid || !SacredOrb.IsValid || !DivinationCards.IsValid
-            || !VaalOrb.IsValid || !OrbofRegret.IsValid || !OrbofUnmaking.IsValid
-            || !VeiledExaltedOrb.IsValid || !VeiledChaosOrb.IsValid || !EquipSlot.IsValid
-            || !DefaultUIButton.IsValid || !OtherWorldUIButton.IsValid || !SeasonUIButton.IsValid
+            || !PortalScroll.IsValid || !TransmutationShard.IsValid || !AlterationShard.IsValid
+            || !FracturingOrb.IsValid
+            || !FracturingShard.IsValid
+            || !JewellersOrb.IsValid
+            || !AncientOrb.IsValid
+            || !ChromaticOrb.IsValid
+            || !HinekorasLock.IsValid
+            || !EnkindlingOrb.IsValid
+            || !InstillingOrb.IsValid
+            || !ExaltedOrb.IsValid
+            || !MirrorShard.IsValid
+            || !BlacksmithsWhetstone.IsValid
+            || !ArmourersScrap.IsValid
+            || !GlassblowersBauble.IsValid
+            || !GemcuttersPrism.IsValid
+            || !RegalOrb.IsValid
+            || !AlchemyShard.IsValid
+            || !ChaosOrb.IsValid
+            || !BlessedOrb.IsValid
+            || !DivineOrb.IsValid
+            || !SacredOrb.IsValid
+            || !VaalOrb.IsValid
+            || !VeiledExaltedOrb.IsValid
+            || !VeiledChaosOrb.IsValid
+            || !OrbOfAugmentation.IsValid
+            || !OrbOfChance.IsValid
+            || !MirrorOfKalandra.IsValid
+            || !ScrollOfWisdom.IsValid
+            || !OrbOfTransmutation.IsValid
+            || !OrbOfAlteration.IsValid
+            || !OrbOfAnnulment.IsValid
+            || !OrbOfBinding.IsValid
+            || !OrbOfFusing.IsValid
+            || !OrbOfScouring.IsValid
+            || !OrbOfRegret.IsValid
+            || !OrbOfUnmaking.IsValid
+            || !StackedDeck.IsValid
+            || !ReflectingMist.IsValid
+            || !ItemSlot.IsValid
+            || !CustomSolt0.IsValid
+            || !CustomSolt1.IsValid
+            || !CustomSolt2.IsValid
+            || !CustomSolt3.IsValid
+            || !CustomSolt4.IsValid
+            || !CustomSolt5.IsValid
+            || !CustomSolt6.IsValid
+            || !CustomSolt7.IsValid
+            || !CustomSolt8.IsValid
+            || !CustomSolt9.IsValid
+            || !CustomSolt10.IsValid
+            || !CustomSolt11.IsValid
+            || !CustomSolt12.IsValid
+            || !CustomSolt13.IsValid
+            || !DefaultButton.IsValid
+            || !MemoryOfLoneliness.IsValid
+            || !MemoryOfTrauma.IsValid
+            || !MemoryOfReverence.IsValid
+            || !OrbOfRemembrance.IsValid
+            || !OrbOfIntention.IsValid
+            || !OrbOfUnravelling.IsValid
+            || !MavensChiselOfProcurement.IsValid
+            || !MavensChiselOfProliferation.IsValid
+            || !MavensChiselOfThreads.IsValid
+            || !MavensChiselOfDivination.IsValid
+            || !DivineVessel.IsValid
+            || !MavensChiselOfAvarice.IsValid
+            || !HuntersExaltedOrb.IsValid
+            || !CrusadersExaltedOrb.IsValid
+            || !ShapersExaltedOrb.IsValid
+            || !RedeemersExaltedOrb.IsValid
+            || !WarlordsExaltedOrb.IsValid
+            || !EldersExaltedOrb.IsValid
+            || !OrbOfDominance.IsValid
+            || !AwakenersOrb.IsValid
+            || !LightlessAstrolabe.IsValid
+            || !GraspingAstrolabe.IsValid
+            || !NamelessAstrolabe.IsValid
+            || !FungalAstrolabe.IsValid
+            || !ChaoticAstrolabe.IsValid
+            || !TimelessAstrolabe.IsValid
+            || !RunicAstrolabe.IsValid
+            || !ImmortalAstrolabe.IsValid
+            || !FeralAstrolabe.IsValid
+            || !RoyalAstrolabe.IsValid
+            || !EldritchChaosOrb.IsValid
+            || !EldritchExaltedOrb.IsValid
+            || !EldritchOrbOfAnnulment.IsValid
+            || !OrbOfConflict.IsValid
+            || !LesserEldritchEmber.IsValid
+            || !GreaterEldritchEmber.IsValid
+            || !GrandEldritchEmber.IsValid
+            || !ExceptionalEldritchEmber.IsValid
+            || !LesserEldritchIchor.IsValid
+            || !GreaterEldritchIchor.IsValid
+            || !GrandEldritchIchor.IsValid
+            || !ExceptionalEldritchIchor.IsValid
+            || !OtherworldlyButton.IsValid
+            || !WildCrystallisedLifeforce.IsValid
+            || !VividCrystallisedLifeforce.IsValid
+            || !PrimalCrystallisedLifeforce.IsValid
+            || !SacredCrystallisedLifeforce.IsValid
+            || !FoulbornOrbOfAugmentation.IsValid
+            || !FoulbornRegalOrb.IsValid
+            || !FoulbornExaltedOrb.IsValid
+            || !FleshOfXesht.IsValid
+            || !CrystallisedRancour.IsValid
+            || !VolatileVaalOrb.IsValid
+            || !TaintedDivineTeardrop.IsValid
+            || !TaintedMythicOrb.IsValid
+            || !TaintedBlacksmithsWhetstone.IsValid
+            || !TaintedArmourersScrap.IsValid
+            || !TaintedExaltedOrb.IsValid
+            || !TaintedChaosOrb.IsValid
+            || !TaintedJewellersOrb.IsValid
+            || !TaintedChromaticOrb.IsValid
+            || !TaintedOrbOfFusing.IsValid
+            || !RefractingFog.IsValid
+            || !RoyalVisage.IsValid
+            || !TemperingOrb.IsValid
+            || !TailoringOrb.IsValid
+            || !SoulCoreOfInstability.IsValid
+            || !SoulCoreOfMight.IsValid
+            || !SoulCoreOfFinesse.IsValid
+            || !SoulCoreOfIntellect.IsValid
+            || !KaruiEnshroudingCrystal.IsValid
+            || !ImperialEnshroudingCrystal.IsValid
+            || !VaalEnshroudingCrystal.IsValid
+            || !TemplarEnshroudingCrystal.IsValid
+            || !MarakethEnshroudingCrystal.IsValid
+            || !AfarudEnshroudingCrystal.IsValid
+            || !AllflameEmberOfKulemak.IsValid
+            || !AllflameEmberOfResplendence.IsValid
+            || !AllflameEmberOfPropagation.IsValid
+            || !AllflameEmberOfFlesh.IsValid
+            || !AllflameEmberOfTheWildwood.IsValid
+            || !AllflameEmberOfTheEthereal.IsValid
+            || !AllflameEmberOfTheGilded.IsValid
+            || !AllflameEmberOfToads.IsValid
+            || !AllflameEmberOfTheCloister.IsValid
+            || !AllflameEmberOfTheMultitude.IsValid
+            || !AllflameEmberOfTheDivine.IsValid
+            || !SeasonButton.IsValid
             || SelectedSlots.Any(slot => !SlotPoint(slot).IsValid)) return "坐标必须在游戏客户区内部。";
         if (Mode == CraftMode.Alteration && (RequiredMatches is < 1 or > 2
             || AffixMatcher.Rules(Affixes).Length < RequiredMatches)) return "有效词缀条数不能少于匹配数量（1～2）。";

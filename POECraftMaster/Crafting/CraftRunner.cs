@@ -109,8 +109,8 @@ public sealed class CraftRunner : IDisposable
                 }
                 else
                 {
-                    game.UseCurrency(options.OrbofScouring, point, options.IntervalMs, token);
-                    game.UseCurrency(options.OrbofChance,
+                    game.UseCurrency(options.OrbOfScouring, point, options.IntervalMs, token);
+                    game.UseCurrency(options.OrbOfChance,
                         point, options.IntervalMs, token);
                 }
                 attempts++;

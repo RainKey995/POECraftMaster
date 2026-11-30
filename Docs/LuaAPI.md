@@ -72,9 +72,11 @@ poe.selected_slot 是本次任务第一个所选格号。未声明背包绑定�
 | poe.select_currency_stash() | 打开通货仓库区域选择，用户拖动框选后继续 |
 | poe.read_item(slot) | 读取目标格装备，返回新复制的装备文本字符串 |
 | poe.is_rarity(rarity, itemText) | 根据装备文本判断指定稀有度，返回布尔值。rarity 为字符串：Normal（普通）、Magic（魔法）、Rare（稀有）、Unique（传奇）、Unknow（返回 false），不区分大小写 |
+| poe.get_rarity(itemText) | 解析中文或英文稀有度行，返回字符串 Normal、Magic、Rare、Unique；无法识别或缺少稀有度时返回 Unknow。结果可直接传给 poe.is_rarity |
 | poe.count_matching_affixes(text, rules) | 返回命中的规则数量。rules 为每行一条的字符串，去重后逐条做区分大小写的包含匹配 |
-| poe.use_alteration(slot) | 对目标格使用一次改造石，使用当前坐标和界面操作间隔 |
-| poe.use_augmentation(slot) | 对目标格使用一次增幅石，使用当前坐标和界面操作间隔 |
+| poe.use_currency(currency, slot) | 使用指定坐标的一次通货；currency 为 CraftOptions 中的坐标属性名（区分大小写），如 "OrbofAlteration"、"OrbofAugmentation"、"ChaosOrb"。使用本次执行的坐标快照和操作间隔，slot 必须属于本次选中格子；未知名称或无效坐标会报错 |
+| poe.use_alteration(slot) | 已弃用，请使用 poe.use_currency("OrbofAlteration", slot) |
+| poe.use_augmentation(slot) | 已弃用，请使用 poe.use_currency("OrbofAugmentation", slot) |
 | poe.check_cancellation() | 检查停止请求，停止时终止脚本 |
 
 使用通货前需要打开游戏背包、通货仓库，并调用 select_currency_stash 完成区域选择。读取装备和使用通货会操作系统鼠标、键盘或剪贴板，执行期间需要保持游戏前台。游戏失焦、窗口变化和读取失败等错误会停止任务。
@@ -105,8 +107,8 @@ return function()
             if attempt == 1000 then
                 error("当前装备已达到次数上限")
             end
-            poe.use_alteration(slot)
-            poe.use_augmentation(slot)
+            poe.use_currency("OrbofAlteration", slot)
+            poe.use_currency("OrbofAugmentation", slot)
         end
     end
 end

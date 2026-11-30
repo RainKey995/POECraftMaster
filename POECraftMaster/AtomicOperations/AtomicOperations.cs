@@ -1,4 +1,5 @@
 using POECraftMaster.Crafting;
+using System.Reflection;
 
 namespace POECraftMaster.Operations;
 
@@ -31,22 +32,44 @@ internal sealed class AtomicOperations(IGameAutomation game, CraftOptions option
         return ItemProperty.IsRarity(rarity, itemText);
     }
 
+    public ItemRarity GetRarity(string itemText)
+    {
+        CheckCancellation();
+        return ItemProperty.GetRarity(itemText);
+    }
+
     public int CountMatchingAffixes(string itemText, string rules)
     {
         CheckCancellation();
         return AffixMatcher.Count(itemText, AffixMatcher.Rules(rules));
     }
 
+    [Obsolete("Use UseCurrency instead.")]
     public void UseAlteration(int slot)
     {
-        CheckSlot(slot);
-        game.UseCurrency(options.OrbofAlteration, options.SlotPoint(slot), options.IntervalMs, token);
+        UseCurrency(nameof(CraftOptions.OrbOfAlteration), slot);
     }
 
+    [Obsolete("Use UseCurrency instead.")]
     public void UseAugmentation(int slot)
     {
+        UseCurrency(nameof(CraftOptions.OrbOfAugmentation), slot);
+    }
+
+    public void UseCurrency(string currency, int slot)
+    {
         CheckSlot(slot);
-        game.UseCurrency(options.OrbofAugmentation, options.SlotPoint(slot), options.IntervalMs, token);
+        if (string.IsNullOrWhiteSpace(currency))
+            throw new ArgumentException("请指定通货坐标名称。", nameof(currency));
+        PropertyInfo? property = typeof(CraftOptions).GetProperty(currency);
+        if (property?.PropertyType != typeof(RelativePoint)
+            || currency == nameof(CraftOptions.InventoryOrigin)
+            || currency == nameof(CraftOptions.InventoryStep))
+            throw new ArgumentException("未知的通货坐标名称。", nameof(currency));
+        RelativePoint point = (RelativePoint)property.GetValue(options)!;
+        if (!point.IsValid)
+            throw new InvalidOperationException($"通货坐标 {currency} 无效。");
+        game.UseCurrency(point, options.SlotPoint(slot), options.IntervalMs, token);
     }
 
     public void CheckCancellation() => token.ThrowIfCancellationRequested();
