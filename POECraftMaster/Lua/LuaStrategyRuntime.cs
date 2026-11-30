@@ -19,7 +19,8 @@ internal sealed class LuaStrategyRuntime : Singleton<LuaStrategyRuntime>
         api["wait"] = (Action<int>)operations.Wait;
         api["select_currency_stash"] = (Action)operations.SelectCurrencyStash;
         api["read_item"] = (Func<int, string>)operations.ReadItem;
-        api["is_magic"] = (Func<string, bool>)operations.IsMagic;
+        api["is_rarity"] = (Func<string, string, bool>)((rarity, itemText) =>
+            operations.IsRarity(Enum.Parse<ItemRarity>(rarity, true), itemText));
         api["count_matching_affixes"] = (Func<string, string, int>)operations.CountMatchingAffixes;
         api["use_alteration"] = (Action<int>)operations.UseAlteration;
         api["use_augmentation"] = (Action<int>)operations.UseAugmentation;

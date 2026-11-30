@@ -25,10 +25,10 @@ internal sealed class AtomicOperations(IGameAutomation game, CraftOptions option
         return game.ReadItem(options.SlotPoint(slot), token);
     }
 
-    public bool IsMagic(string itemText)
+    public bool IsRarity(ItemRarity rarity, string itemText)
     {
         CheckCancellation();
-        return ItemRarity.IsMagic(itemText);
+        return ItemProperty.IsRarity(rarity, itemText);
     }
 
     public int CountMatchingAffixes(string itemText, string rules)

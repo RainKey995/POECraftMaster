@@ -80,7 +80,7 @@ public sealed class CraftRunner : IDisposable
             for (int attempt = 0; ; attempt++)
             {
                 token.ThrowIfCancellationRequested();
-                if (options.Mode == CraftMode.Alteration && !operations.IsMagic(text))
+                if (options.Mode == CraftMode.Alteration && !operations.IsRarity(ItemRarity.Magic, text))
                 {
                     rejectedSlots.Add(slot);
                     Publish(new(true, $"格子 {slot + 1} 不是魔法物品，已跳过", completed,

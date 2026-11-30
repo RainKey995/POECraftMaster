@@ -71,7 +71,7 @@ poe.selected_slot 是本次任务第一个所选格号。未声明背包绑定�
 | poe.wait(ms) | 等待非负整数毫秒，期间检查停止及游戏状态 |
 | poe.select_currency_stash() | 打开通货仓库区域选择，用户拖动框选后继续 |
 | poe.read_item(slot) | 读取目标格装备，返回新复制的装备文本字符串 |
-| poe.is_magic(text) | 根据装备文本判断魔法稀有度，返回布尔值 |
+| poe.is_rarity(rarity, itemText) | 根据装备文本判断指定稀有度，返回布尔值。rarity 为字符串：Normal（普通）、Magic（魔法）、Rare（稀有）、Unique（传奇）、Unknow（返回 false），不区分大小写 |
 | poe.count_matching_affixes(text, rules) | 返回命中的规则数量。rules 为每行一条的字符串，去重后逐条做区分大小写的包含匹配 |
 | poe.use_alteration(slot) | 对目标格使用一次改造石，使用当前坐标和界面操作间隔 |
 | poe.use_augmentation(slot) | 对目标格使用一次增幅石，使用当前坐标和界面操作间隔 |
@@ -96,7 +96,7 @@ return function()
     for _, slot in ipairs(bag.selected_slots) do
         for attempt = 0, 1000 do
             local item = poe.read_item(slot)
-            if not poe.is_magic(item) then
+            if not poe.is_rarity("Magic", item) then
                 break
             end
             if poe.count_matching_affixes(item, affixes.target_affixes) >= required then
