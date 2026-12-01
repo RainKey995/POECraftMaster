@@ -33,6 +33,8 @@ end
 | Lua 写法 | 界面及返回值 |
 | --- | --- |
 | poe.bind_slider(label, min, max, default) | 整数滑块，返回执行时的数值。后三项可省略，依次默认为 1、10、最小值 |
+| poe.bind_radioButton(label, default) | 单选按钮，同一脚本内互斥，返回执行时选中状态的布尔值；default 默认为 false |
+| poe.bind_checkbox(label, default) | 独立复选框，各选项互不影响，返回执行时选中状态的布尔值；default 默认为 false |
 | poe.bind_bag | 背包多选界面，返回含 selected_slots、columns、rows 的表 |
 | poe.bind_affixes | 词缀方案筛选、应用、保存、删除和目标词缀编辑，返回含 target_affixes 的表 |
 | poe.bind_config_hotkey | 快捷键配置界面，返回空表 |
@@ -127,3 +129,40 @@ Lua 可使用 assert 和 error 主动报错，错误会显示在任务状态中�
 - LuaBindings_<Name>.cs 分别实现各绑定类型。
 - POECraftMaster/AtomicOperations/AtomicOperations.cs 实现游戏单元操作。
 - Modules/Bag、Modules/Affixes、Modules/Configs 提供共享模块。
+
+## 单选按钮
+
+`poe.bind_radioButton(label, default)` 渲染一个单选按钮，返回执行快照中的布尔值。default 可省略，默认为 false；label 为非空唯一键。同一脚本的所有此类按钮互斥，最多一个默认值为 true。允许初始均未选中，点击后保持一个选中项。
+
+与滑块相同，在脚本顶层声明按钮并返回执行函数；运行期间修改界面用于下次执行。示例见 `Configs/lua/radio-button-example.lua`：
+
+```lua
+local first = poe.bind_radioButton("方案一", true)
+local second = poe.bind_radioButton("方案二")
+return function()
+    if first then
+        poe.wait(100)
+    elseif second then
+        poe.wait(200)
+    end
+end
+```
+
+## 独立复选框
+
+`poe.bind_checkbox(label, default)` 渲染独立复选框，返回执行时选中状态的布尔值。default 可省略或为 nil，默认为 false；显式默认值必须为布尔值。label 是非空唯一键，同名声明复用一个控件。各复选框互不影响，可同时选中，也可全部取消。
+
+在脚本顶层声明并返回执行函数，执行时读取 GUI 快照；运行期间修改用于下次执行。示例见 `Configs/lua/checkbox-example.lua`：
+
+```lua
+local first = poe.bind_checkbox("选项一", true)
+local second = poe.bind_checkbox("选项二")
+return function()
+    if first then
+        poe.wait(100)
+    end
+    if second then
+        poe.wait(200)
+    end
+end
+```

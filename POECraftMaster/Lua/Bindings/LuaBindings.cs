@@ -9,12 +9,16 @@ internal sealed partial class LuaBindings
     public void Bind(Table api)
     {
         BindSlider(api);
+        BindRadioButton(api);
+        BindCheckbox(api);
         BindConfigs(api);
     }
 
     public void Render()
     {
         RenderSliders();
+        RenderRadioButtons();
+        RenderCheckboxes();
         RenderBag();
         RenderAffixes();
     }
@@ -23,6 +27,8 @@ internal sealed partial class LuaBindings
     {
         LuaBindings snapshot = new LuaBindings { _frozen = true };
         CopySlidersTo(snapshot);
+        CopyRadioButtonsTo(snapshot);
+        CopyCheckboxesTo(snapshot);
         CopyConfigsTo(snapshot);
         CopyBagTo(snapshot);
         CopyAffixesTo(snapshot);
