@@ -5,11 +5,6 @@ local required = poe.bind_slider("匹配词缀数量", 1, 2, 1)
 local continue_when_match_1 = poe.bind_checkbox("改造石已经有匹配的词缀是否继续使用增幅", false)
 
 return function()
-    if (required > 1)
-    then
-        continue_when_match_1 = true
-    end
-
     poe.wait(1000);
     poe.select_currency_stash()
 
@@ -49,17 +44,20 @@ return function()
         while(match_count < required)
         do
             poe.use_currency("OrbOfAlteration", slot) -- 改造
-
             item = poe.read_item(slot)
             match_count = poe.count_matching_affixes(item, affixes.target_affixes)
+
+            if (match_count >= required)
+            then
+                goto continue
+            end
 
             if (match_count == 1 and continue_when_match_1)
             then
                 poe.use_currency("OrbOfAugmentation", slot) -- 增幅 
+                item = poe.read_item(slot)
+                match_count = poe.count_matching_affixes(item, affixes.target_affixes)
             end
-
-            item = poe.read_item(slot)
-            match_count = poe.count_matching_affixes(item, affixes.target_affixes)
         end
 
         ::continue::

@@ -48,7 +48,7 @@ public class PoeOverlay : Overlay
 
     public CraftProgress CraftProgress => _craftRunner.Progress;
     public void StopCrafting() => _craftRunner.Stop();
-    public PoeOverlay() => _craftPanel = new CraftPanel(_profiles);
+    public PoeOverlay() => _craftPanel = new CraftPanel();
 
     internal void ConfigureSettings(HotkeySettings initial, string status,
         Func<HotkeySettings, Task<string>> save, Func<bool, string, Task<string?>> chooseFile)
@@ -160,7 +160,7 @@ public class PoeOverlay : Overlay
             | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.NoCollapse
             | (_overlayVisible ? ImGuiWindowFlags.None : ImGuiWindowFlags.NoInputs));
 
-        _craftPanel.Render(_craftRunner, options => StartCrafting(options), StartCrafting, _settingsPanel);
+        _craftPanel.Render(_craftRunner, StartCrafting, _settingsPanel);
 
         ImGui.End();
         ImGui.PopStyleVar(3);
