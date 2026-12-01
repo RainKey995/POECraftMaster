@@ -133,93 +133,93 @@
   },
   "armourersScrap": {
     "cnName": "护甲片",
-    "x": 66,
-    "y": 22.59
+    "x": 75.06,
+    "y": 12.09
   },
   "glassblowersBauble": {
     "cnName": "玻璃弹珠",
-    "x": 66,
-    "y": 32
+    "x": 84.35,
+    "y": 12.44
   },
   "gemcuttersPrism": {
     "cnName": "宝石匠的棱镜",
-    "x": 66,
-    "y": 42.47
+    "x": 93.18,
+    "y": 12.32
   },
   "orbOfBinding": {
     "cnName": "点金石",
-    "x": 66,
-    "y": 51.18
+    "x": 66.35,
+    "y": 23.12
   },
   "chaosOrb": {
     "cnName": "混沌石",
-    "x": 74.73,
-    "y": 12
+    "x": 74.94,
+    "y": 22.89
   },
   "blessedOrb": {
     "cnName": "祝福石",
-    "x": 74.73,
-    "y": 22.59
+    "x": 84.12,
+    "y": 22.77
   },
   "sacredOrb": {
     "cnName": "崇神石",
-    "x": 74.73,
-    "y": 32
+    "x": 93.29,
+    "y": 22.89
   },
   "alchemyShard": {
     "cnName": "点金石碎片",
-    "x": 74.73,
-    "y": 42.47
+    "x": 66.24,
+    "y": 32.16
   },
   "jewellersOrb": {
     "cnName": "工匠石",
-    "x": 74.73,
-    "y": 51.18
+    "x": 75.06,
+    "y": 31.92
   },
   "orbOfFusing": {
     "cnName": "链结石",
-    "x": 83.59,
-    "y": 12
+    "x": 83.88,
+    "y": 31.81
   },
   "chromaticOrb": {
     "cnName": "幻色石",
-    "x": 83.59,
-    "y": 22.59
+    "x": 92.94,
+    "y": 31.81
   },
   "orbOfScouring": {
     "cnName": "重铸石",
-    "x": 83.59,
-    "y": 32
+    "x": 70.00,
+    "y": 42.72
   },
   "orbOfRegret": {
     "cnName": "后悔石",
-    "x": 83.59,
-    "y": 42.47
+    "x": 79.06,
+    "y": 42.84
   },
   "orbOfUnmaking": {
     "cnName": "粉碎石",
-    "x": 83.59,
-    "y": 51.18
+    "x": 88.00,
+    "y": 42.72
   },
   "stackedDeck": {
     "cnName": "未知命运卡",
-    "x": 92.33,
-    "y": 12
+    "x": 69.53,
+    "y": 51.76
   },
   "vaalOrb": {
     "cnName": "瓦尔宝珠",
-    "x": 92.33,
-    "y": 22.59
+    "x": 78.94,
+    "y": 51.76
   },
   "reflectingMist": {
     "cnName": "倒映薄雾",
-    "x": 92.33,
-    "y": 32
+    "x": 88.00,
+    "y": 51.41
   },
   "itemSlot": {
     "cnName": "装备槽位",
-    "x": 49.58,
-    "y": 50.41
+    "x": 50.35,
+    "y": 51.06
   },
   "customSolt0": {
     "cnName": "自定义槽位1",
@@ -403,8 +403,8 @@
   },
   "graspingAstrolabe": {
     "cnName": "贪婪星盘",
-    "x": 13.28,
-    "y": 39.25
+    "x": 15.53,
+    "y": 39.20
   },
   "namelessAstrolabe": {
     "cnName": "无名星盘",
@@ -423,8 +423,8 @@
   },
   "timelessAstrolabe": {
     "cnName": "永恒星盘",
-    "x": 13.28,
-    "y": 48.18
+    "x": 15.53,
+    "y": 48.12
   },
   "runicAstrolabe": {
     "cnName": "符文星盘",
@@ -438,8 +438,8 @@
   },
   "feralAstrolabe": {
     "cnName": "狂野星盘",
-    "x": 13.28,
-    "y": 56.00
+    "x": 15.53,
+    "y": 57.04
   },
   "royalAstrolabe": {
     "cnName": "皇家星盘",
